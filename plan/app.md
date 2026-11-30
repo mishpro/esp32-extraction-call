@@ -139,6 +139,19 @@ app/
 - **Риск: нужен Google Play Services на телефоне.** На де-Гугла-устройствах FCM не работает — потому Foreground Service с WS держится в любом случае, и уведомление приходит локально.
 - Push-токены приложения регистрируются на сервере (сообщение `register_push`, добавляется в `Протокол.md` как расширение).
 
-## BLE-провижининг (S5)
+## Провижининг (S5)
 
-Кнопка — GATT-периферия (свой UUID-сервис + характеристика для записи), приложение — GATT-клиент: пишет JSON `{ssid, psk, server_host, server_port, token, device_name}`. Разрешения Android 12+: `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT` (runtime). В MVP вместо этого — `config.py` через `mpremote`.
+Кнопка поднимает WPA2-точку `NC-<device_id>` и показывает QR `WIFI:T:WPA;S:…;P:…;;` с PIN; QR читает системная камера (или Google-объектив), телефон подключается к точке сам. Приложение — HTTP-клиент: `GET http://192.168.4.1/` и один `POST /config`. **Новых разрешений нет**, приложение не переключает Wi-Fi и не трогает BLE (ADR-0024). Если камера не читает QR, нажатие BTN1 показывает SSID, пароль, IP и PIN текстом.
+
+### Реализация S5 (2026-12-01)
+
+| Файл | Содержание |
+|---|---|
+| `setup/SetupProtocol.kt` | модель `GET /` и `POST /config`, разбор `ws://host:port/ws` в host/port, валидация формы с теми же границами, что в прошивке (SSID 1…32, PSK 8…63, порт, токен, PIN 6 цифр) |
+| `setup/SetupClient.kt` | OkHttp: `probe()` и `save()`, таймаут 4 с, `retryOnConnectionFailure=false`; `Saved`/`Rejected`/`Failed`/`NotReachable` |
+| `ui/SetupScreen.kt` | экран «Set up the button»: проба `192.168.4.1`, инструкция при отсутствии платы, форма (Wi-Fi, host/port, PIN), результат; host/port префиллятся из текущего адреса сервера |
+| `MainActivity.kt` | кнопка «Set up» в шапке и переключение двух экранов |
+
+Особенности: PIN вводится только цифрами, лимит 3 попытки на стороне платы (`bad_pin` с `attempts_left`), при `pin_blocked` плата перезагружается со старым конфигом. Валидация на клиенте сделана до отправки, чтобы опечатка не тратила попытку. Пока токен не провижинен, кнопка сохранения заблокирована.
+
+Тесты: `SetupProtocolTest` (host/port, JSON wire-имена, границы), `SetupClientTest` (MockWebServer: `Found`, `NotReachable`, `Saved`, `Rejected(bad_pin, attempts_left)`, форма запроса). Всего в приложении **85** JVM-тестов.
