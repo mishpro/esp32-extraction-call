@@ -77,7 +77,21 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    StatusScreen(token = token, appId = appId)
+                    // Two screens only: the live status and the S5 setup form.
+                    var screen by rememberSaveable { mutableStateOf("status") }
+                    if (screen == "setup") {
+                        SetupScreen(
+                            token = token,
+                            serverUrl = store.serverUrl ?: BuildConfig.DEFAULT_SERVER_URL,
+                            onBack = { screen = "status" },
+                        )
+                    } else {
+                        StatusScreen(
+                            token = token,
+                            appId = appId,
+                            onSetup = { screen = "setup" },
+                        )
+                    }
                 }
             }
         }
@@ -85,7 +99,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun StatusScreen(token: String?, appId: String) {
+private fun StatusScreen(token: String?, appId: String, onSetup: () -> Unit) {
     val context = LocalContext.current
     var url by rememberSaveable { mutableStateOf(BuildConfig.DEFAULT_SERVER_URL) }
     val state by SignalBus.state.collectAsStateWithLifecycle()
@@ -164,6 +178,13 @@ private fun StatusScreen(token: String?, appId: String) {
                 ) {
                     Text(text = "Disconnect")
                 }
+            }
+
+            OutlinedButton(
+                onClick = onSetup,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = "Set up button…")
             }
 
             Text(
