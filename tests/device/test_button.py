@@ -66,3 +66,45 @@ def test_initial_level_does_not_fire():
     deb.set_level(0)
     for t in range(0, 1000, 10):
         assert deb.update(0, t) is False
+
+
+def test_setup_requested_ignores_a_free_button():
+    calls = []
+
+    def level():
+        calls.append(1)
+        return 1
+
+    assert button.setup_requested(level, clock=lambda: 0, sleep=lambda ms: None) is False
+    assert len(calls) == 1
+
+
+def test_setup_requested_accepts_a_hold():
+    ticks = [0]
+
+    def clock():
+        ticks[0] += 500
+        return ticks[0]
+
+    assert (
+        button.setup_requested(lambda: 0, hold_ms=1500, clock=clock, sleep=lambda ms: None)
+        is True
+    )
+
+
+def test_setup_requested_rejects_a_short_press():
+    levels = [0, 1]
+
+    def level():
+        return levels.pop(0) if levels else 1
+
+    ticks = [0]
+
+    def clock():
+        ticks[0] += 100
+        return ticks[0]
+
+    assert (
+        button.setup_requested(level, hold_ms=1500, clock=clock, sleep=lambda ms: None)
+        is False
+    )

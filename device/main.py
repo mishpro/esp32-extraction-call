@@ -1,9 +1,13 @@
-"""Button entry point: WiFi -> WS hello -> press/ack loop (S2)."""
+"""Button entry point: WiFi -> WS hello -> press/ack loop (S2).
+
+Holding BTN1 while powering up starts the setup mode (S5, ``setup.py``):
+an access point with a QR code instead of the normal WS loop.
+"""
 
 import gc
 import time
 
-import config
+import config_store
 import frames
 import machine
 import net
@@ -11,16 +15,17 @@ import proto
 import state as state_mod
 import store
 import ws_client
-from button import Button
+from button import Button, setup_requested
 from display import Display
 
-FW_VERSION = "0.2.0-s4"
+FW_VERSION = "0.3.0-s5"
 LOOP_MS = 50
 PING_MS = 20000
 GC_MS = 60000
 RENDER_MS = 1000
 BACKOFF_CAP_S = 10.0
 TICKS_MASK = state_mod.TICKS_MASK
+SETUP_HOLD_MS = 1500
 
 
 def log(*args):
@@ -32,10 +37,17 @@ def main():
     i2c = machine.I2C(0, sda=machine.Pin(21), scl=machine.Pin(22))
     display = Display(i2c)
     button = Button(pin_no=4, debounce_ms=40)
+    if setup_requested(button.pin.value, hold_ms=SETUP_HOLD_MS):
+        log("setup: BTN1 held, entering setup mode")
+        import setup
+
+        setup.run(display, button)
+        return
     last_level = button.pin.value()
 
+    cfg = config_store.load()
     sm = state_mod.StateMachine()
-    clock = state_mod.Clock(getattr(config, "utc_offset_h", 0))
+    clock = state_mod.Clock(cfg["utc_offset_h"])
     timer_store = store.TimerStore()
     # Loaded once at boot; applied after the first server clock sync.
     saved_deadline = timer_store.load()
@@ -113,7 +125,7 @@ def main():
         while True:
             time.sleep_ms(60000)
 
-    log(f"boot fw={FW_VERSION} id={config.device_id} heap={gc.mem_free()}")
+    log(f"boot fw={FW_VERSION} id={cfg['device_id']} heap={gc.mem_free()}")
     draw(False)
 
     while True:
@@ -141,9 +153,9 @@ def main():
                     client = None
                 sm.ws_lost()
                 draw(False)
-            log(f"wifi: connecting to {config.ssid}")
+            log(f"wifi: connecting to {cfg['ssid']}")
             try:
-                wlan = net.connect(config.ssid, config.psk)
+                wlan = net.connect(cfg["ssid"], cfg["psk"])
             except Exception as exc:
                 log(f"wifi: error {exc}")
                 wlan = None
@@ -156,12 +168,12 @@ def main():
 
         # -- WebSocket ----------------------------------------------------
         if client is None:
-            client = ws_client.WsClient(config.server_host, config.server_port)
+            client = ws_client.WsClient(cfg["server_host"], cfg["server_port"])
             try:
                 client.connect()
                 client.send_text(
                     proto.build_hello(
-                        "device", config.token, config.device_id, fw=FW_VERSION
+                        "device", cfg["token"], cfg["device_id"], fw=FW_VERSION
                     )
                 )
             except (ws_client.WsError, ValueError) as exc:
@@ -180,7 +192,7 @@ def main():
                 continue
             hello_done = False
             last_ping = time.ticks_ms()
-            log(f"ws: hello sent to {config.server_host}:{config.server_port}")
+            log(f"ws: hello sent to {cfg['server_host']}:{cfg['server_port']}")
 
         # -- events -------------------------------------------------------
         try:

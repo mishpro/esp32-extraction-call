@@ -15,12 +15,16 @@ except ImportError:  # CPython: only Debouncer is usable
 try:
     ticks_ms = time.ticks_ms
     ticks_diff = time.ticks_diff
+    sleep_ms = time.sleep_ms
 except AttributeError:  # CPython fallback
     def ticks_ms():
         return int(time.monotonic() * 1000)
 
     def ticks_diff(a, b):
         return a - b
+
+    def sleep_ms(ms):
+        time.sleep(ms / 1000)
 
 
 class Debouncer:
@@ -77,3 +81,22 @@ class Button:
         if now_ms is None:
             now_ms = ticks_ms()
         return self.debouncer.update(self.pin.value(), now_ms)
+
+
+def setup_requested(level_func, hold_ms=1500, step_ms=20, clock=None, sleep=None):
+    """True when BTN1 is held for ``hold_ms`` right after power-on.
+
+    ``level_func`` returns the raw pin level (0 = pressed). A short press at
+    boot returns as soon as it is released, so only an intentional hold starts
+    the setup mode; the parameters exist so CPython tests can fake the clock.
+    """
+    clock = clock or ticks_ms
+    sleep = sleep or sleep_ms
+    if level_func() != 0:
+        return False
+    started = clock()
+    while ticks_diff(clock(), started) < hold_ms:
+        sleep(step_ms)
+        if level_func() != 0:
+            return False
+    return True

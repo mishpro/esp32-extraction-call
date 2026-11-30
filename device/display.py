@@ -83,3 +83,60 @@ class Display:
             oled.show()
         except OSError:
             self.oled = None
+
+    def render_text(self, lines, inverted=False):
+        """Plain text page (5 rows of 16 characters) for setup mode."""
+        if self.oled is None:
+            try:
+                self._open()
+            except OSError:
+                return
+        background = 1 if inverted else 0
+        foreground = 1 - background
+        try:
+            oled = self.oled
+            oled.fill(background)
+            y = 0
+            for line in lines:
+                if line:
+                    oled.text(line[:COLS], 0, y, foreground)
+                y += LINE_H
+            oled.show()
+        except OSError:
+            self.oled = None
+
+    def render_qr(self, symbol, lines=(), x=2, y=3, scale=2, text_x=None, inverted=False):
+        """Setup screen: a QR on a light background and dark text next to it.
+
+        The QR standard wants dark modules on a light quiet zone, so the whole
+        screen is filled white and the modules are drawn with 0 (off). Text is
+        drawn the same way, in the free area next to the symbol. A 29x29 symbol
+        at scale 2 is 58x58 px, which leaves 3 px above and below and 68 px on
+        the right of the 128x64 screen. ``inverted`` swaps the colours, for the
+        test where the phone camera prefers light modules on a dark background.
+        """
+        if self.oled is None:
+            try:
+                self._open()
+            except OSError:
+                return
+        background = 0 if inverted else 1
+        foreground = 1 - background
+        try:
+            oled = self.oled
+            oled.fill(background)
+            for row in range(symbol.size):
+                bits = symbol.matrix[row]
+                for col in range(symbol.size):
+                    if bits[col]:
+                        oled.fill_rect(x + col * scale, y + row * scale, scale, scale, foreground)
+            if text_x is None:
+                text_x = x + symbol.size * scale + 4
+            text_y = 4
+            for line in lines:
+                oled.text(line, text_x, text_y, foreground)
+                text_y += LINE_H
+            oled.show()
+        except OSError:
+            self.oled = None
+
