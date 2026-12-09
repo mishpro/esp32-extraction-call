@@ -4,233 +4,172 @@
 <defs><style>
 .wire{stroke:#000;stroke-width:0.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .body{stroke:#000;stroke-width:0.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.thin{stroke:#000;stroke-width:0.25;fill:none}.frame2{stroke:#000;stroke-width:0.4;fill:none}.dash{stroke:#000;stroke-width:0.35;fill:none;stroke-dasharray:1.4 1.0}.tb{font-size:2.1px}.tbb{font-size:2.6px;font-weight:bold}.sec{font-size:3.0px;font-weight:bold}
-.frame{stroke:#000;stroke-width:0.7;fill:none}
+.thin{stroke:#000;stroke-width:0.25;fill:none}
+.dash{stroke:#000;stroke-width:0.35;fill:none;stroke-dasharray:1.4 1.0}
 .block{stroke:#000;stroke-width:0.6;fill:none}
 .t{font-family:'DejaVu Sans','Liberation Sans',sans-serif;fill:#000}
-.pin{font-size:2.2px}.val{font-size:2.0px}.net{font-size:2.3px;font-weight:bold}
-.mod{font-size:3.0px;font-weight:bold}.tiny{font-size:1.9px}
+.pin{font-size:1.9px}.val{font-size:1.9px}.net{font-size:2.2px;font-weight:bold}
+.mod{font-size:2.6px;font-weight:bold}.tiny{font-size:1.8px}.sec{font-size:3.0px;font-weight:bold}
 </style></defs>
-<rect class="frame" x="20" y="5" width="569" height="410"/>
-<path class="wire" d="M24,36 L566,36"/>
+<text class="t sec" x="24" y="14">Nightcall S7 — проводная схема, вариант 4 (MCP73871 + MT3608)</text>
+<text class="t tiny" x="24" y="19">Масштаб 1:1, миллиметры. Точка — электрический узел, пересечение без точки не соединяет.</text>
+<path class="wire" d="M24,36 L560,36"/>
 <g transform="translate(300,36) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
 <text class="t net" x="24" y="34">GND</text>
 <path class="wire" d="M24,24 L556,24"/>
 <text class="t net" x="24" y="22">3V3</text>
-<path class="wire" d="M24,340 L566,340"/>
+<path class="wire" d="M24,340 L560,340"/>
 <g transform="translate(300,340) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
-<path class="wire" d="M566,36 L566,340"/>
-<rect class="frame2" x="399" y="360" width="185" height="52"/>
-<path class="frame2" d="M"/>
-<path class="frame2" d="3"/>
-<path class="frame2" d="9"/>
-<path class="frame2" d="9"/>
-<path class="frame2" d=","/>
-<path class="frame2" d="3"/>
-<path class="frame2" d="6"/>
-<path class="frame2" d="8"/>
-<path class="frame2" d="H"/>
-<path class="frame2" d="5"/>
-<path class="frame2" d="8"/>
-<path class="frame2" d="4"/>
-<path class="frame2" d="M"/>
-<path class="frame2" d="3"/>
-<path class="frame2" d="9"/>
-<path class="frame2" d="9"/>
-<path class="frame2" d=","/>
-<path class="frame2" d="3"/>
-<path class="frame2" d="9"/>
-<path class="frame2" d="2"/>
-<path class="frame2" d="H"/>
-<path class="frame2" d="5"/>
-<path class="frame2" d="8"/>
-<path class="frame2" d="4"/>
-<path class="frame2" d="M"/>
-<path class="frame2" d="3"/>
-<path class="frame2" d="9"/>
-<path class="frame2" d="9"/>
-<path class="frame2" d=","/>
-<path class="frame2" d="4"/>
-<path class="frame2" d="0"/>
-<path class="frame2" d="4"/>
-<path class="frame2" d="H"/>
-<path class="frame2" d="5"/>
-<path class="frame2" d="8"/>
-<path class="frame2" d="4"/>
-<path class="frame2" d="M"/>
-<path class="frame2" d="4"/>
-<path class="frame2" d="7"/>
-<path class="frame2" d="0"/>
-<path class="frame2" d=","/>
-<path class="frame2" d="3"/>
-<path class="frame2" d="6"/>
-<path class="frame2" d="0"/>
-<path class="frame2" d="V"/>
-<path class="frame2" d="4"/>
-<path class="frame2" d="1"/>
-<path class="frame2" d="2"/>
-<path class="frame2" d="M"/>
-<path class="frame2" d="5"/>
-<path class="frame2" d="4"/>
-<path class="frame2" d="0"/>
-<path class="frame2" d=","/>
-<path class="frame2" d="3"/>
-<path class="frame2" d="6"/>
-<path class="frame2" d="0"/>
-<path class="frame2" d="V"/>
-<path class="frame2" d="4"/>
-<path class="frame2" d="1"/>
-<path class="frame2" d="2"/>
-<text class="t tb" x="403" y="366">Изм.</text>
-<text class="t tb" x="474" y="366">Лист 1</text>
-<text class="t tb" x="544" y="366">Листов 1</text>
-<text class="t tbb" x="403" y="374">Питание кнопки: MCP73871 + MT3608</text>
-<text class="t tb" x="403" y="379">Схема электрическая принципиальная (проводная)</text>
-<text class="t tiny" x="403" y="384">Вариант 4, прототип. Обозначение не присвоено.</text>
-<text class="t tb" x="474" y="390">Разраб. —</text>
-<text class="t tb" x="474" y="401">Пров. —</text>
-<text class="t tb" x="544" y="390">Масштаб</text>
-<text class="t tb" x="544" y="401">1:1</text>
-<text class="t tb" x="403" y="401">Дата 2026-12-10</text>
-<text class="t sec" x="24" y="370">ПРИМЕЧАНИЯ</text>
-<text class="t tiny" x="24" y="375.0">1. Земля — две шины (сверху и снизу), соединены проводом справа; это одна цепь GND.</text>
-<text class="t tiny" x="24" y="379.2">2. 3V3 — пин DevKit (AMS1117) питает шину; 5V идёт от MT3608 напрямую в DevKit.</text>
-<text class="t tiny" x="24" y="383.4">3. STAT1/STAT2 — пунктир и метки GPIO25/26: опция, если пятаки выведены (решение пользователя).</text>
-<text class="t tiny" x="24" y="387.6">4. R7 1 кОм → 1 А заряда; R10 10 кОм → 100 мА терминации; R8 0 Ом на 3V3 → 500 мА USB.</text>
-<text class="t tiny" x="24" y="391.8">5. Делители ADC: R3/R4 (VBUS→GPIO32) и R5/R6 (BAT→GPIO34), все 100 кОм + 100 нФ на BAT.</text>
-<text class="t tiny" x="24" y="396.0">6. Точки — узлы соединения; пересечения без точек не соединяются.</text>
-<text class="t tiny" x="24" y="400.2">7. Модули показаны блоками; распайку клона проверять на плате.</text>
-<rect class="block" x="24" y="68" width="72" height="82"/>
-<text class="t mod" x="27" y="75">J1</text>
-<text class="t tiny" x="27" y="79.5">USB-C</text>
-<text class="t tiny" x="27" y="83.1">5.1 кОм CC</text>
-<path class="wire" d="M52,36 L52,38"/>
-<path class="wire" d="M52,66 L52,68"/>
-<rect class="body" x="50.2" y="38" width="3.6" height="28"/>
-<text class="t val" x="49.1" y="52.0" text-anchor="middle" transform="rotate(-90 49.1,52.0)">R1 5.1к</text>
-<path class="wire" d="M62,36 L62,38"/>
-<path class="wire" d="M62,66 L62,68"/>
-<rect class="body" x="60.2" y="38" width="3.6" height="28"/>
-<text class="t val" x="59.1" y="52.0" text-anchor="middle" transform="rotate(-90 59.1,52.0)">R2 5.1к</text>
+<path class="wire" d="M556,24 L556,340"/>
+<rect class="block" x="24" y="68" width="60" height="52"/>
+<text class="t mod" x="26.6" y="73.6">J1</text>
+<text class="t pin" x="34" y="76" text-anchor="middle">GND</text>
+<text class="t pin" x="52" y="76" text-anchor="middle">CC2</text>
+<text class="t pin" x="62" y="76" text-anchor="middle">CC1</text>
+<text class="t pin" x="80" y="89" text-anchor="end">VBUS</text>
 <path class="wire" d="M34,68 L34,36"/>
-<path class="wire" d="M96,90 L120,90"/>
-<path class="wire" d="M100,90 L100,84"/>
-<g transform="translate(100,76) rotate(90)"><path class="wire" d="M-6,0H-3M3,0H6"/><path class="body" d="M-3,-3L-3,3L-0.6,0Z"/><path class="body" d="M3,-3L3,3L0.6,0Z"/><path class="body" d="M-0.6,-3V3M-0.6,-3H-1.8M-0.6,3H0.6"/></g>
-<path class="wire" d="M100,70 L100,36"/>
-<path class="wire" d="M106,90 L106,80"/>
-<path class="wire" d="M106,80 L106,72.8"/>
-<path class="wire" d="M106,75.2 L106,68"/>
-<path class="body" d="M102.5,72.8H109.5M102.5,75.2H109.5"/>
-<text class="t val" x="109.6" y="78.0" text-anchor="middle" transform="rotate(-90 109.6,78.0)">C1 4.7</text>
-<path class="wire" d="M106,68 L106,36"/>
-<path class="wire" d="M112,90 L112,86"/>
-<path class="wire" d="M112,60 L112,62"/>
-<path class="wire" d="M112,84 L112,86"/>
-<rect class="body" x="110.2" y="62" width="3.6" height="22"/>
-<path class="wire" d="M112,36 L112,38"/>
-<path class="wire" d="M112,58 L112,60"/>
-<rect class="body" x="110.2" y="38" width="3.6" height="20"/>
-<path class="wire" d="M112,60 L112,310"/>
-<path class="wire" d="M112,310 L474,310"/>
-<path class="wire" d="M118,60 L118,62"/>
-<path class="wire" d="M118,84 L118,86"/>
-<rect class="body" x="116.2" y="62" width="3.6" height="22"/>
-<path class="wire" d="M118,36 L118,38"/>
-<path class="wire" d="M118,58 L118,60"/>
-<rect class="body" x="116.2" y="38" width="3.6" height="20"/>
-<path class="wire" d="M118,60 L118,302"/>
-<path class="wire" d="M118,302 L474,302"/>
-<rect class="block" x="120" y="68" width="130" height="142"/>
-<text class="t mod" x="123" y="75">MCP73871</text>
-<text class="t tiny" x="123" y="79.5">DS20002090E / AN1260B</text>
-<text class="t tiny" x="123" y="83.1">1 А, load sharing</text>
-<path class="wire" d="M128,68 L128,36"/>
-<path class="wire" d="M142,36 L142,38"/>
-<path class="wire" d="M142,66 L142,68"/>
-<rect class="body" x="140.2" y="38" width="3.6" height="28"/>
-<text class="t val" x="139.1" y="52.0" text-anchor="middle" transform="rotate(-90 139.1,52.0)">R7 1к</text>
-<path class="wire" d="M154,36 L154,38"/>
-<path class="wire" d="M154,66 L154,68"/>
-<rect class="body" x="152.2" y="38" width="3.6" height="28"/>
-<text class="t val" x="151.1" y="52.0" text-anchor="middle" transform="rotate(-90 151.1,52.0)">R8 0</text>
-<path class="wire" d="M166,36 L166,38"/>
-<path class="wire" d="M166,66 L166,68"/>
-<rect class="body" x="164.2" y="38" width="3.6" height="28"/>
-<text class="t val" x="163.1" y="52.0" text-anchor="middle" transform="rotate(-90 163.1,52.0)">R9 0</text>
-<path class="wire" d="M178,36 L178,38"/>
-<path class="wire" d="M178,66 L178,68"/>
-<rect class="body" x="176.2" y="38" width="3.6" height="28"/>
-<text class="t val" x="175.1" y="52.0" text-anchor="middle" transform="rotate(-90 175.1,52.0)">R10 10к</text>
-<path class="wire" d="M190,36 L190,38"/>
-<path class="wire" d="M190,66 L190,68"/>
-<rect class="body" x="188.2" y="38" width="3.6" height="28"/>
-<text class="t val" x="187.1" y="52.0" text-anchor="middle" transform="rotate(-90 187.1,52.0)">R11 0</text>
-<path class="wire" d="M202,36 L202,38"/>
-<path class="wire" d="M202,66 L202,68"/>
-<rect class="body" x="200.2" y="38" width="3.6" height="28"/>
-<path class="thin" d="M196,70L208,34"/>
-<text class="t val" x="199.1" y="52.0" text-anchor="middle" transform="rotate(-90 199.1,52.0)">NTC 10к</text>
-<path class="wire" d="M214,68 L214,24"/>
-<path class="wire" d="M226,24 L226,26"/>
-<path class="wire" d="M226,66 L226,68"/>
-<rect class="body" x="224.2" y="26" width="3.6" height="40"/>
-<text class="t val" x="223.1" y="46.0" text-anchor="middle" transform="rotate(-90 223.1,46.0)">R12 10к</text>
-<path class="wire" d="M238,24 L238,26"/>
-<path class="wire" d="M238,66 L238,68"/>
-<rect class="body" x="236.2" y="26" width="3.6" height="40"/>
-<text class="t val" x="235.1" y="46.0" text-anchor="middle" transform="rotate(-90 235.1,46.0)">R13 10к</text>
-<path class="dash" d="M226,68 L226,62"/>
-<text class="t net" x="222" y="60" text-anchor="end">GPIO25</text>
-<path class="dash" d="M238,68 L238,62"/>
-<text class="t net" x="242" y="60">GPIO26</text>
-<path class="dash" d="M474,110 L468,110"/>
-<text class="t net" x="466" y="111" text-anchor="end">GPIO25</text>
-<path class="dash" d="M474,120 L468,120"/>
-<text class="t net" x="466" y="121" text-anchor="end">GPIO26</text>
-<rect class="block" x="140" y="230" width="110" height="70"/>
-<text class="t mod" x="143" y="237">MT3608</text>
-<text class="t tiny" x="143" y="241.5">boost 5.35 В</text>
-<path class="wire" d="M250,90 L262,90"/>
-<path class="wire" d="M262,90 L262,250"/>
-<path class="wire" d="M262,250 L250,250"/>
-<path class="wire" d="M200,300 L200,320"/>
+<path class="wire" d="M52,36 L52,46.0"/>
+<path class="wire" d="M52,58.0 L52,68"/>
+<rect class="body" x="50.2" y="46.0" width="3.6" height="12"/>
+<text class="t val" x="49.2" y="57.0" text-anchor="middle" transform="rotate(-90 49.2,57.0)">R1 5.1</text>
+<path class="wire" d="M62,36 L62,46.0"/>
+<path class="wire" d="M62,58.0 L62,68"/>
+<rect class="body" x="60.2" y="46.0" width="3.6" height="12"/>
+<text class="t val" x="59.2" y="57.0" text-anchor="middle" transform="rotate(-90 59.2,57.0)">R2 5.1</text>
+<path class="wire" d="M84,90 L136,90"/>
+<path class="wire" d="M96,90 L96,82"/>
+<g transform="translate(96,76) rotate(90)"><path class="wire" d="M-6,0H-3M3,0H6"/><path class="body" d="M-3,-3L-3,3L-0.6,0Z"/><path class="body" d="M3,-3L3,3L0.6,0Z"/><path class="body" d="M-0.6,-3V3M-0.6,-3H-1.8M-0.6,3H0.6"/></g>
+<path class="wire" d="M96,70 L96,36"/>
+<path class="wire" d="M104,90 L104,80"/>
+<path class="wire" d="M104,80 L104,72.8"/>
+<path class="wire" d="M104,75.2 L104,68"/>
+<path class="body" d="M100.6,72.8H107.4M100.6,75.2H107.4"/>
+<text class="t val" x="107.4" y="78.0" text-anchor="middle" transform="rotate(-90 107.4,78.0)">C1 4.7</text>
+<path class="wire" d="M104,68 L104,36"/>
+<path class="wire" d="M114,90 L114,86"/>
+<path class="wire" d="M114,60 L114,67.0"/>
+<path class="wire" d="M114,79.0 L114,86"/>
+<rect class="body" x="112.2" y="67.0" width="3.6" height="12"/>
+<text class="t val" x="111.2" y="78.0" text-anchor="middle" transform="rotate(-90 111.2,78.0)">R3 100к</text>
+<path class="wire" d="M114,36 L114,42.0"/>
+<path class="wire" d="M114,54.0 L114,60"/>
+<rect class="body" x="112.2" y="42.0" width="3.6" height="12"/>
+<text class="t val" x="111.2" y="53.0" text-anchor="middle" transform="rotate(-90 111.2,53.0)">R4 100к</text>
+<path class="wire" d="M114,60 L114,310"/>
+<path class="wire" d="M114,310 L474,310"/>
+<rect class="block" x="136" y="68" width="132" height="82"/>
+<text class="t mod" x="138.6" y="73.6">MCP73871</text>
+<text class="t tiny" x="196" y="86">DS20002090E</text>
+<text class="t pin" x="139" y="90">IN</text>
+<text class="t pin" x="139" y="130">BAT</text>
+<text class="t pin" x="265" y="89" text-anchor="end">OUT</text>
+<text class="t pin" x="144" y="76" text-anchor="middle">VSS</text>
+<text class="t pin" x="156" y="76" text-anchor="middle">PROG1</text>
+<text class="t pin" x="168" y="76" text-anchor="middle">PROG2</text>
+<text class="t pin" x="180" y="76" text-anchor="middle">SEL</text>
+<text class="t pin" x="192" y="76" text-anchor="middle">PROG3</text>
+<text class="t pin" x="204" y="76" text-anchor="middle">TE</text>
+<text class="t pin" x="216" y="76" text-anchor="middle">THERM</text>
+<text class="t pin" x="228" y="76" text-anchor="middle">CE</text>
+<text class="t pin" x="240" y="76" text-anchor="middle">STAT1</text>
+<text class="t pin" x="252" y="76" text-anchor="middle">STAT2</text>
+<path class="wire" d="M144,68 L144,36"/>
+<path class="wire" d="M156,36 L156,46.0"/>
+<path class="wire" d="M156,58.0 L156,68"/>
+<rect class="body" x="154.2" y="46.0" width="3.6" height="12"/>
+<text class="t val" x="153.2" y="57.0" text-anchor="middle" transform="rotate(-90 153.2,57.0)">R6 1к</text>
+<path class="wire" d="M168,36 L168,46.0"/>
+<path class="wire" d="M168,58.0 L168,68"/>
+<rect class="body" x="166.2" y="46.0" width="3.6" height="12"/>
+<text class="t val" x="165.2" y="57.0" text-anchor="middle" transform="rotate(-90 165.2,57.0)">R7 0</text>
+<path class="wire" d="M180,36 L180,46.0"/>
+<path class="wire" d="M180,58.0 L180,68"/>
+<rect class="body" x="178.2" y="46.0" width="3.6" height="12"/>
+<text class="t val" x="177.2" y="57.0" text-anchor="middle" transform="rotate(-90 177.2,57.0)">R8 0</text>
+<path class="wire" d="M192,36 L192,46.0"/>
+<path class="wire" d="M192,58.0 L192,68"/>
+<rect class="body" x="190.2" y="46.0" width="3.6" height="12"/>
+<text class="t val" x="189.2" y="57.0" text-anchor="middle" transform="rotate(-90 189.2,57.0)">R9 10к</text>
+<path class="wire" d="M204,36 L204,46.0"/>
+<path class="wire" d="M204,58.0 L204,68"/>
+<rect class="body" x="202.2" y="46.0" width="3.6" height="12"/>
+<text class="t val" x="201.2" y="57.0" text-anchor="middle" transform="rotate(-90 201.2,57.0)">R10 0</text>
+<path class="wire" d="M216,36 L216,46.0"/>
+<path class="wire" d="M216,58.0 L216,68"/>
+<rect class="body" x="214.2" y="46.0" width="3.6" height="12"/>
+<path class="thin" d="M210.4,60.0L221.6,44.0"/>
+<text class="t val" x="213.2" y="57.0" text-anchor="middle" transform="rotate(-90 213.2,57.0)">NTC 10к</text>
+<path class="wire" d="M228,68 L228,24"/>
+<path class="wire" d="M240,24 L240,40.0"/>
+<path class="wire" d="M240,52.0 L240,68"/>
+<rect class="body" x="238.2" y="40.0" width="3.6" height="12"/>
+<text class="t val" x="237.2" y="51.0" text-anchor="middle" transform="rotate(-90 237.2,51.0)">R12 10к</text>
+<path class="wire" d="M252,24 L252,40.0"/>
+<path class="wire" d="M252,52.0 L252,68"/>
+<rect class="body" x="250.2" y="40.0" width="3.6" height="12"/>
+<text class="t val" x="249.2" y="51.0" text-anchor="middle" transform="rotate(-90 249.2,51.0)">R13 10к</text>
+<path class="dash" d="M240,68 L240,62"/>
+<text class="t net" x="236" y="64" text-anchor="end">GPIO25</text>
+<path class="dash" d="M252,68 L252,62"/>
+<text class="t net" x="259" y="64">GPIO26</text>
+<path class="wire" d="M96,265 L104,265"/>
+<path class="wire" d="M104,265 L104,130"/>
+<path class="wire" d="M104,130 L136,130"/>
+<path class="wire" d="M126,96 L126,107.0"/>
+<path class="wire" d="M126,119.0 L126,130"/>
+<rect class="body" x="124.2" y="107.0" width="3.6" height="12"/>
+<text class="t val" x="123.2" y="118.0" text-anchor="middle" transform="rotate(-90 123.2,118.0)">R5 100к</text>
+<path class="wire" d="M126,96 L126,92"/>
+<path class="wire" d="M126,36 L126,58.0"/>
+<path class="wire" d="M126,70.0 L126,92"/>
+<rect class="body" x="124.2" y="58.0" width="3.6" height="12"/>
+<text class="t val" x="123.2" y="69.0" text-anchor="middle" transform="rotate(-90 123.2,69.0)">R6 100к</text>
+<path class="wire" d="M126,92 L126,302"/>
+<path class="wire" d="M126,302 L474,302"/>
+<rect class="block" x="140" y="248" width="100" height="44"/>
+<text class="t mod" x="142.6" y="253.6">MT3608</text>
+<text class="t pin" x="160" y="256" text-anchor="middle">IN</text>
+<text class="t pin" x="200" y="285" text-anchor="middle">OUT</text>
+<text class="t pin" x="230" y="285" text-anchor="middle">GND</text>
+<path class="wire" d="M268,90 L290,90"/>
+<path class="wire" d="M290,90 L290,240"/>
+<path class="wire" d="M290,240 L160,240"/>
+<path class="wire" d="M160,240 L160,248"/>
+<path class="wire" d="M284,36 L284,61.8"/>
+<path class="wire" d="M284,64.2 L284,90"/>
+<path class="body" d="M280.6,61.8H287.4M280.6,64.2H287.4"/>
+<text class="t val" x="287.4" y="67.0" text-anchor="middle" transform="rotate(-90 287.4,67.0)">C3 10мк</text>
+<path class="wire" d="M200,292 L200,320"/>
 <path class="wire" d="M200,320 L474,320"/>
-<rect class="block" x="24" y="240" width="72" height="85"/>
-<text class="t mod" x="27" y="247">GB1 18650 + BMS</text>
-<text class="t tiny" x="27" y="251.5">4.28 В</text>
-<text class="t tiny" x="27" y="255.1">P+ → BAT</text>
-<text class="t tiny" x="27" y="258.7">P- → GND</text>
-<path class="wire" d="M96,260 L100,260"/>
-<path class="wire" d="M100,260 L100,180"/>
-<path class="wire" d="M100,180 L120,180"/>
-<path class="wire" d="M96,300 L104,300"/>
-<path class="wire" d="M104,300 L104,340"/>
-<rect class="block" x="390" y="90" width="72" height="75"/>
-<text class="t mod" x="393" y="97">SSD1306</text>
-<text class="t tiny" x="393" y="101.5">128×64, 0x3C</text>
+<path class="wire" d="M230,292 L230,340"/>
+<rect class="block" x="24" y="250" width="72" height="50"/>
+<text class="t mod" x="26.6" y="255.6">GB1 + BMS</text>
+<text class="t pin" x="92" y="264" text-anchor="end">P+</text>
+<text class="t pin" x="92" y="284" text-anchor="end">P-</text>
+<path class="wire" d="M96,285 L100,285"/>
+<path class="wire" d="M100,285 L100,340"/>
+<rect class="block" x="390" y="90" width="72" height="40"/>
+<text class="t mod" x="392.6" y="95.6">SSD1306 128×64</text>
+<text class="t pin" x="400" y="98" text-anchor="middle">VCC</text>
+<text class="t pin" x="412" y="98" text-anchor="middle">GND</text>
+<text class="t pin" x="458" y="106" text-anchor="end">SDA</text>
+<text class="t pin" x="458" y="121" text-anchor="end">SCL</text>
 <path class="wire" d="M400,90 L400,24"/>
-<path class="wire" d="M410,90 L410,36"/>
-<path class="wire" d="M464,24 L464,26"/>
-<path class="wire" d="M464,58 L464,60"/>
-<rect class="body" x="462.2" y="26" width="3.6" height="32"/>
-<text class="t val" x="461.1" y="42.0" text-anchor="middle" transform="rotate(-90 461.1,42.0)">R14 4.7к</text>
-<path class="wire" d="M464,60 L464,100"/>
-<path class="wire" d="M467,24 L467,26"/>
-<path class="wire" d="M467,68 L467,70"/>
-<rect class="body" x="465.2" y="26" width="3.6" height="42"/>
-<text class="t val" x="464.1" y="47.0" text-anchor="middle" transform="rotate(-90 464.1,47.0)">R15 4.7к</text>
-<path class="wire" d="M467,70 L467,112"/>
-<rect class="block" x="382" y="215" width="80" height="95"/>
-<text class="t mod" x="385" y="222">X2 BTN1 / X3 BTN2 / S1</text>
-<text class="t tiny" x="385" y="226.5">pull-up 10 кОм</text>
-<text class="t tiny" x="385" y="230.1">S1 рвёт BTN1</text>
-<path class="wire" d="M400,310 L400,340"/>
-<path class="wire" d="M386,215 L386,24"/>
-<rect class="block" x="474" y="68" width="88" height="262"/>
-<text class="t mod" x="477" y="75">ESP32 DevKit V1</text>
-<text class="t tiny" x="477" y="79.5">5V→AMS1117→3.3 В</text>
-<text class="t tiny" x="477" y="83.1">порядок пинов</text>
-<text class="t tiny" x="477" y="86.7">условный</text>
+<path class="wire" d="M412,90 L412,36"/>
+<rect class="block" x="382" y="200" width="80" height="70"/>
+<text class="t mod" x="384.6" y="205.6">X2 BTN1 / X3 BTN2 / S1</text>
+<text class="t tiny" x="385" y="209">S1 рвёт BTN1</text>
+<text class="t pin" x="458" y="216" text-anchor="end">BTN1</text>
+<text class="t pin" x="458" y="236" text-anchor="end">BTN2</text>
+<text class="t pin" x="458" y="256" text-anchor="end">S1</text>
+<path class="wire" d="M386,200 L386,24"/>
+<path class="wire" d="M400,270 L400,340"/>
+<rect class="block" x="474" y="68" width="74" height="262"/>
+<text class="t mod" x="476.6" y="73.6">ESP32</text>
+<text class="t tiny" x="477" y="78">DevKit V1</text>
+<text class="t pin" x="490" y="76" text-anchor="middle">5V</text>
+<text class="t pin" x="512" y="76" text-anchor="middle">3V3</text>
+<text class="t pin" x="534" y="76" text-anchor="middle">GND</text>
 <path class="wire" d="M512,68 L512,24"/>
 <path class="wire" d="M534,68 L534,36"/>
 <text class="t pin" x="477" y="111">GPIO25</text>
@@ -240,37 +179,59 @@
 <text class="t pin" x="477" y="231">GPIO4</text>
 <text class="t pin" x="477" y="251">GPIO14</text>
 <text class="t pin" x="477" y="271">GPIO27</text>
-<text class="t pin" x="477" y="311">GPIO32</text>
 <text class="t pin" x="477" y="303">GPIO34</text>
+<text class="t pin" x="477" y="311">GPIO32</text>
+<text class="t pin" x="477" y="321">5V</text>
 <path class="wire" d="M474,330 L474,340"/>
-<path class="wire" d="M462,100 L464,100"/>
-<path class="wire" d="M464,100 L464,140"/>
+<path class="dash" d="M474,110 L468,110"/>
+<text class="t net" x="466" y="111" text-anchor="end">GPIO25</text>
+<path class="dash" d="M474,120 L468,120"/>
+<text class="t net" x="466" y="121" text-anchor="end">GPIO26</text>
+<path class="wire" d="M462,105 L464,105"/>
+<path class="wire" d="M464,105 L464,140"/>
 <path class="wire" d="M464,140 L474,140"/>
-<path class="wire" d="M462,112 L467,112"/>
-<path class="wire" d="M467,112 L467,150"/>
+<path class="wire" d="M462,120 L467,120"/>
+<path class="wire" d="M467,120 L467,150"/>
 <path class="wire" d="M467,150 L474,150"/>
-<path class="wire" d="M462,230 L474,230"/>
-<path class="wire" d="M462,250 L474,250"/>
-<path class="wire" d="M462,270 L474,270"/>
+<path class="wire" d="M464,24 L464,58.5"/>
+<path class="wire" d="M464,70.5 L464,105"/>
+<rect class="body" x="462.2" y="58.5" width="3.6" height="12"/>
+<path class="wire" d="M467,24 L467,66.0"/>
+<path class="wire" d="M467,78.0 L467,120"/>
+<rect class="body" x="465.2" y="66.0" width="3.6" height="12"/>
+<path class="wire" d="M462,215 L466,215"/>
+<path class="wire" d="M466,215 L466,230"/>
+<path class="wire" d="M466,230 L474,230"/>
+<path class="wire" d="M462,235 L468,235"/>
+<path class="wire" d="M468,235 L468,250"/>
+<path class="wire" d="M468,250 L474,250"/>
+<path class="wire" d="M462,255 L470,255"/>
+<path class="wire" d="M470,255 L470,270"/>
+<path class="wire" d="M470,270 L474,270"/>
 <path class="wire" d="M430,320 L430,328.8"/>
 <path class="wire" d="M430,331.2 L430,340"/>
-<path class="body" d="M426.5,328.8H433.5M426.5,331.2H433.5"/>
-<text class="t val" x="433.6" y="334.0" text-anchor="middle" transform="rotate(-90 433.6,334.0)">C4 470мк</text>
-<path class="wire" d="M440,320 L440,328.8"/>
-<path class="wire" d="M440,331.2 L440,340"/>
-<path class="body" d="M436.5,328.8H443.5M436.5,331.2H443.5"/>
-<text class="t val" x="443.6" y="334.0" text-anchor="middle" transform="rotate(-90 443.6,334.0)">C5 10мк</text>
-<path class="wire" d="M256,90 L256,61.8"/>
-<path class="wire" d="M256,64.2 L256,36"/>
-<path class="body" d="M252.5,61.8H259.5M252.5,64.2H259.5"/>
-<text class="t val" x="259.6" y="67.0" text-anchor="middle" transform="rotate(-90 259.6,67.0)">C3 10мк</text>
-<circle cx="100" cy="90" r="0.8" fill="#000"/>
-<circle cx="106" cy="90" r="0.8" fill="#000"/>
-<circle cx="112" cy="60" r="0.8" fill="#000"/>
-<circle cx="118" cy="60" r="0.8" fill="#000"/>
-<circle cx="464" cy="100" r="0.8" fill="#000"/>
-<circle cx="467" cy="112" r="0.8" fill="#000"/>
+<path class="body" d="M426.6,328.8H433.4M426.6,331.2H433.4"/>
+<text class="t val" x="433.4" y="334.0" text-anchor="middle" transform="rotate(-90 433.4,334.0)">C4 470мк</text>
+<path class="wire" d="M442,320 L442,328.8"/>
+<path class="wire" d="M442,331.2 L442,340"/>
+<path class="body" d="M438.6,328.8H445.4M438.6,331.2H445.4"/>
+<text class="t val" x="445.4" y="334.0" text-anchor="middle" transform="rotate(-90 445.4,334.0)">C5 10мк</text>
+<text class="t sec" x="24" y="362">ПРИМЕЧАНИЯ</text>
+<text class="t tiny" x="24" y="368.0">1. Земля — две шины (сверху и снизу), соединены проводом справа; это одна цепь GND.</text>
+<text class="t tiny" x="24" y="372.4">2. 3V3 — от пина DevKit (AMS1117); 5V — от MT3608 напрямую в пин 5V DevKit.</text>
+<text class="t tiny" x="24" y="376.8">3. STAT1/STAT2 — пунктир и метки GPIO25/26: опция, только если пятаки модуля выведены.</text>
+<text class="t tiny" x="24" y="381.2">4. R6 1 кОм → 1 А заряда; R10 10 кОм → 100 мА терминации; R7 0 Ом на 3V3 → 500 мА USB.</text>
+<text class="t tiny" x="24" y="385.6">5. Делители: R3/R4 (VBUS→GPIO32) и R5/R6 (BAT→GPIO34), 100 кОм; 100 нФ на BAT; R14/R15 = 4.7 кОм (I²C).</text>
+<text class="t tiny" x="24" y="390.0">6. Точка — узел соединения; пересечение без точки не соединяет.</text>
+<text class="t tiny" x="24" y="394.4">7. Модули показаны блоками; распайку клона проверять на плате.</text>
+<circle cx="96" cy="90" r="0.8" fill="#000"/>
+<circle cx="104" cy="90" r="0.8" fill="#000"/>
+<circle cx="114" cy="60" r="0.8" fill="#000"/>
+<circle cx="126" cy="130" r="0.8" fill="#000"/>
+<circle cx="126" cy="92" r="0.8" fill="#000"/>
+<circle cx="284" cy="90" r="0.8" fill="#000"/>
+<circle cx="464" cy="105" r="0.8" fill="#000"/>
+<circle cx="467" cy="120" r="0.8" fill="#000"/>
 <circle cx="430" cy="320" r="0.8" fill="#000"/>
-<circle cx="440" cy="320" r="0.8" fill="#000"/>
-<circle cx="256" cy="90" r="0.8" fill="#000"/>
+<circle cx="442" cy="320" r="0.8" fill="#000"/>
 </svg>
