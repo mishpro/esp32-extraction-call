@@ -54,7 +54,7 @@ npx skills add rcosteira79/android-skills@gradle-build-performance -g -y
 | `python-dependency-resolver` | конфликт версий при `uv sync` (fastapi/pydantic/websockets/pytest-asyncio) |
 | `find-skills` | поиск скилла под конкретную задачу (уже использован: Android/Kotlin, WS/FastAPI) |
 | `grilling` | уже отработал: требования, стек, MVP, протокол |
-| `cmux-markdown` | просмотр `plan/*.md` и `drafts/Протокол.md` в панели с live reload |
+| `cmux-markdown` | не работает на Linux: у cmux 0.1.0 нет области `markdown`. Панель снята, вместо неё — TUI-плагины OpenCode |
 | `caveman` | режим общения (активен) |
 
 ## Отложенные из экосистемы
