@@ -211,6 +211,8 @@ Spike на живой плате: 8 конфигураций (v2-L 50×50 / v3-M
 
 Проверено по даташиту Microchip **DS20002090E** (2008–2019) 2026-12-09. Это не «зарядник + ключ», а линейный CC/CV-зарядник с системным выходом и load sharing внутри чипа.
 
+**Полная схема листа:** `plan/img/s7/mcp73871-full-schematic.svg` (Э3: USB-C → MCP73871 → АКБ+BMS → DPDT → MT3608 → DevKit, сенсоры VBUS/BAT/STAT, BTN1/BTN2, OLED, штамп и примечания). Библиотека УГО — `plan/img/s7/lib/symbols.svg`. Номиналы сверены по AN1260B: `PROG1` 1 кОм → 1 А, `PROG3` 10 кОм → 100 мА, `PROG2` на 3V3 → 500 мА.
+
 **Как включается.** USB-C → `IN`, АКБ через BMS 4.28 В → `BAT`, `OUT` → **MT3608** → пин 5V DevKit.
 
 ![MCP73871: power path](img/s7/mcp73871-power-path.svg)

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+  <title>Библиотека УГО по ГОСТ для схем S7 (Nightcall)</title>
+  <desc>Набор условных графических обозначений для листов Э3 проекта. Единицы — миллиметры, масштаб 1:1. Ориентация базовых символов — горизонтальная, выводы по ±6 мм от центра.</desc>
+
+  <!-- ============================================================
+       Библиотека. Символы определены в локальных координатах с центром в (0,0),
+       горизонтальная ориентация, выводы на ±6 (если не указано иное).
+       Использование на листе:
+         <use href="#gost-resistor" x="0" y="0"/>
+         <use href="#gost-resistor" transform="translate(100,50) rotate(90)"/>
+       ============================================================ -->
+  <defs>
+    <style>
+      .wire  { stroke:#000; stroke-width:0.35; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+      .body  { stroke:#000; stroke-width:0.5;  fill:none; stroke-linecap:round; stroke-linejoin:round; }
+      .thin  { stroke:#000; stroke-width:0.25; fill:none; stroke-linecap:round; }
+      .frame { stroke:#000; stroke-width:0.5;  fill:none; }
+      .cell  { stroke:#000; stroke-width:0.2;  fill:none; }
+      .dot   { fill:#000; }
+      .t     { font-family:'DejaVu Sans','Liberation Sans',sans-serif; fill:#000; }
+      .cap   { font-size:2.6px; }
+      .ref   { font-size:2.2px; fill:#444; }
+      .head  { font-size:4px; font-weight:bold; }
+      .sub   { font-size:2.8px; }
+    </style>
+
+    <!-- Резистор постоянный. ГОСТ 2.728-74 -->
+    <g id="gost-resistor">
+      <path class="wire" d="M-6,0H-4.5M4.5,0H6"/>
+      <rect class="body" x="-4.5" y="-1.8" width="9" height="3.6"/>
+    </g>
+
+    <!-- Резистор переменный -->
+    <g id="gost-resistor-var">
+      <path class="wire" d="M-6,0H-4.5M4.5,0H6"/>
+      <rect class="body" x="-4.5" y="-1.8" width="9" height="3.6"/>
+      <path class="thin" d="M-6,6L6,-6"/>
+    </g>
+
+    <!-- Термистор NTC: резистор + косая черта + -t° -->
+    <g id="gost-ntc">
+      <path class="wire" d="M-6,0H-4.5M4.5,0H6"/>
+      <rect class="body" x="-4.5" y="-1.8" width="9" height="3.6"/>
+      <path class="thin" d="M-6,6L6,-6"/>
+      <text class="t" style="font-size:2.4px" x="-8.4" y="-4.2">-t°</text>
+    </g>
+
+    <!-- Конденсатор неполярный. ГОСТ 2.728-74 -->
+    <g id="gost-cap">
+      <path class="wire" d="M-6,0H-1.2M1.2,0H6"/>
+      <path class="body" d="M-1.2,-3.5V3.5M1.2,-3.5V3.5"/>
+    </g>
+
+    <!-- Конденсатор полярный (электролитический) -->
+    <g id="gost-cap-el">
+      <path class="wire" d="M-6,0H-1.4M1.4,0H6"/>
+      <path class="body" d="M-1.4,-3.5V3.5"/>
+      <path class="body" d="M1.4,-3.5Q3.6,0 1.4,3.5"/>
+      <path class="thin" d="M-4.6,-3.2H-2.2M-3.4,-4.4V-2"/>
+    </g>
+
+    <!-- Диод. ГОСТ 2.730-73 -->
+    <g id="gost-diode">
+      <path class="wire" d="M-6,0H-3M3,0H6"/>
+      <path class="body" d="M-3,-3L-3,3L3,0Z"/>
+      <path class="body" d="M3,-3V3"/>
+    </g>
+
+    <!-- Диод Шоттки -->
+    <g id="gost-diode-schottky">
+      <path class="wire" d="M-6,0H-3M3,0H6"/>
+      <path class="body" d="M-3,-3L-3,3L3,0Z"/>
+      <path class="body" d="M3,-3V3M3,-3H1M3,3H5"/>
+    </g>
+
+    <!-- Стабилитрон -->
+    <g id="gost-zener">
+      <path class="wire" d="M-6,0H-3M3,0H6"/>
+      <path class="body" d="M-3,-3L-3,3L3,0Z"/>
+      <path class="body" d="M4.4,-3H3V3H1.6"/>
+    </g>
+
+    <!-- TVS двунаправленный (transorb) -->
+    <g id="gost-tvs">
+      <path class="wire" d="M-6,0H-3M3,0H6"/>
+      <path class="body" d="M-3,-3L-3,3L-0.6,0Z"/>
+      <path class="body" d="M3,-3L3,3L0.6,0Z"/>
+      <path class="body" d="M-0.6,-3V3M-0.6,-3H-1.8M-0.6,3H0.6"/>
+    </g>
+
+    <!-- Общий провод (земля) -->
+    <g id="gost-gnd">
+      <path class="wire" d="M0,0V3"/>
+      <path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/>
+    </g>
+
+    <!-- Корпус/шасси -->
+    <g id="gost-chassis">
+      <path class="wire" d="M0,0V4"/>
+      <path class="body" d="M-5,4H5M-5,4L-6.6,6.6M0,4V6.6M5,4L6.6,6.6"/>
+    </g>
+
+    <!-- Кнопка замыкающая (NO) -->
+    <g id="gost-button-no">
+      <path class="wire" d="M-6,0H-2.2M2.2,0H6"/>
+      <circle class="dot" cx="-2.2" cy="0" r="0.55"/>
+      <circle class="dot" cx="2.2" cy="0" r="0.55"/>
+      <path class="body" d="M-2.2,0L2.2,-2.6"/>
+      <path class="body" d="M2.2,0V-4.4M0,-4.4H4.4"/>
+    </g>
+
+    <!-- Кнопка размыкающая (NC) -->
+    <g id="gost-button-nc">
+      <path class="wire" d="M-6,0H-2.2M2.2,0H6"/>
+      <circle class="dot" cx="-2.2" cy="0" r="0.55"/>
+      <circle class="dot" cx="2.2" cy="0" r="0.55"/>
+      <path class="body" d="M-2.2,0L2.2,0M2.2,0L-3.4,-2.6"/>
+      <path class="body" d="M-2.2,0V-4.4"/>
+    </g>
+
+    <!-- Контакт переключателя (один полюс) -->
+    <g id="gost-switch-spst">
+      <path class="wire" d="M-6,0H-2M2,0H6"/>
+      <circle class="dot" cx="-2" cy="0" r="0.55"/>
+      <circle class="dot" cx="2" cy="0" r="0.55"/>
+      <path class="body" d="M2,0L-3.4,-4"/>
+    </g>
+
+    <!-- Предохранитель. ГОСТ 2.727-68 -->
+    <g id="gost-fuse">
+      <path class="wire" d="M-6,0H-4.5M4.5,0H6"/>
+      <rect class="body" x="-4.5" y="-1.8" width="9" height="3.6"/>
+      <path class="wire" d="M-6,0H6"/>
+    </g>
+
+    <!-- Дроссель/индуктивность -->
+    <g id="gost-inductor">
+      <path class="wire" d="M-6,0H-4.5M4.5,0H6"/>
+      <path class="body" d="M-4.5,0A1.5,1.5 0 0 1 -1.5,0A1.5,1.5 0 0 1 1.5,0A1.5,1.5 0 0 1 4.5,0"/>
+    </g>
+
+    <!-- Батарея (гальванический элемент) -->
+    <g id="gost-battery">
+      <path class="wire" d="M-6,0H-1.5M1.5,0H6"/>
+      <path class="body" d="M-1.5,-4V4M1.5,-2V2"/>
+      <path class="thin" d="M-4.4,-4.6H-2.4M-3.4,-5.6V-3.6"/>
+    </g>
+
+    <!-- Разъём (гнездо), 1 контакт -->
+    <g id="gost-socket">
+      <path class="wire" d="M-6,0H-1"/>
+      <path class="body" d="M-3,-2.2H-1A1,1 0 0 1 -1,2.2H-3"/>
+    </g>
+
+    <!-- Разъём (штырь), 1 контакт -->
+    <g id="gost-pin">
+      <path class="wire" d="M-6,0H6"/>
+      <path class="body" d="M1.4,-1.2H3.4V1.2H1.4Z"/>
+      <path class="thin" d="M1.4,-1.2L1.4,-1.8M1.4,1.2L1.4,1.8"/>
+    </g>
+
+    <!-- Узел (точка соединения) -->
+    <circle id="gost-junction" class="dot" cx="0" cy="0" r="0.7"/>
+
+    <!-- Нет подключения -->
+    <g id="gost-nc">
+      <path class="body" d="M-1.4,-1.4L1.4,1.4M1.4,-1.4L-1.4,1.4"/>
+    </g>
+
+    <!-- Модуль (покупная плата) как блок -->
+    <g id="gost-module">
+      <rect class="body" x="-20" y="-14" width="40" height="28"/>
+      <rect class="thin" x="-18.4" y="-12.4" width="36.8" height="24.8"/>
+    </g>
+  </defs>
+
+  <!-- ================= Лист-каталог ================= -->
+  <rect class="frame" x="5" y="5" width="287" height="200"/>
+  <text class="t head" x="8" y="13">УГО по ГОСТ — библиотека символов S7 (Nightcall)</text>
+  <text class="t sub" x="8" y="18">Масштаб 1:1, миллиметры. Выводы базовых символов на ±6 мм от центра, ориентация — горизонтальная.</text>
+  <text class="t ref" x="8" y="22.5">Обозначения: ГОСТ 2.721-74 (общего применения), ГОСТ 2.727-68 / 2.728-74 (резисторы, конденсаторы), ГОСТ 2.730-73 (полупроводники), ГОСТ 2.702-2011 (правила выполнения).</text>
+
+  <g id="catalog">
+    <!-- строка 1 -->
+    <g transform="translate(40,40)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-resistor"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Резистор</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">R, ГОСТ 2.728-74</text>
+    </g>
+    <g transform="translate(105,40)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-resistor-var"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Резистор переменный</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">RP</text>
+    </g>
+    <g transform="translate(170,40)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-ntc"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Термистор NTC</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">RK, -t°</text>
+    </g>
+    <g transform="translate(235,40)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-cap"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Конденсатор</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">C, ГОСТ 2.728-74</text>
+    </g>
+
+    <!-- строка 2 -->
+    <g transform="translate(40,75)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-cap-el"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Конденсатор полярный</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">C, «+» у обкладки</text>
+    </g>
+    <g transform="translate(105,75)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-diode"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Диод</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">VD, ГОСТ 2.730-73</text>
+    </g>
+    <g transform="translate(170,75)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-diode-schottky"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Диод Шоттки</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">VD</text>
+    </g>
+    <g transform="translate(235,75)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-zener"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Стабилитрон</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">VD</text>
+    </g>
+
+    <!-- строка 3 -->
+    <g transform="translate(40,110)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-tvs"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">TVS двунаправленный</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">VD (transorb)</text>
+    </g>
+    <g transform="translate(105,110)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-gnd"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Общий провод</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">GND, ГОСТ 2.721-74</text>
+    </g>
+    <g transform="translate(170,110)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-chassis"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Корпус</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">шасси</text>
+    </g>
+    <g transform="translate(235,110)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-inductor"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Дроссель</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">L</text>
+    </g>
+
+    <!-- строка 4 -->
+    <g transform="translate(40,145)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-button-no"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Кнопка NO</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">SB, замыкающий</text>
+    </g>
+    <g transform="translate(105,145)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-button-nc"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Кнопка NC</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">SB, размыкающий</text>
+    </g>
+    <g transform="translate(170,145)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-switch-spst"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Контакт переключателя</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">SA/S1, один полюс</text>
+    </g>
+    <g transform="translate(235,145)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-fuse"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Предохранитель</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">F, ГОСТ 2.727-68</text>
+    </g>
+
+    <!-- строка 5 -->
+    <g transform="translate(40,180)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-battery"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Батарея / элемент</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">GB</text>
+    </g>
+    <g transform="translate(105,180)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-pin"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Контакт (штырь)</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">XP</text>
+    </g>
+    <g transform="translate(170,180)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(0,-3)"><use href="#gost-socket"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Контакт (гнездо)</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">XS</text>
+    </g>
+    <g transform="translate(235,180)">
+      <rect class="cell" x="-30" y="-14" width="60" height="28"/>
+      <g transform="translate(-3,-3)"><use href="#gost-junction"/></g>
+      <g transform="translate(3,-3)"><use href="#gost-nc"/></g>
+      <text class="t cap" x="0" y="9.6" text-anchor="middle">Узел / нет подключения</text>
+      <text class="t ref" x="0" y="12.6" text-anchor="middle">точка / ×</text>
+    </g>
+  </g>
+</svg>

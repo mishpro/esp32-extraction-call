@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+  <title>Nightcall S7 — питание кнопки, вариант 4 (MCP73871 + MT3608), схема электрическая принципиальная Э3</title>
+  <desc>Полная схема соединений: USB-C, MCP73871 (заряд + load sharing), АКБ 18650 с BMS 4.28 В, предохранитель DPDT, MT3608, ESP32 DevKit, OLED SSD1306, кнопки BTN1/BTN2. Номиналы и функции пинов — по DS20002090E и AN1260B (Microchip).</desc>
+
+  <defs>
+    <style>
+      .wire  { stroke:#000; stroke-width:0.35; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+      .body  { stroke:#000; stroke-width:0.5;  fill:none; stroke-linecap:round; stroke-linejoin:round; }
+      .thin  { stroke:#000; stroke-width:0.25; fill:none; stroke-linecap:round; }
+      .dash  { stroke:#000; stroke-width:0.35; fill:none; stroke-dasharray:1.4 1.0; stroke-linecap:round; }
+      .frame { stroke:#000; stroke-width:0.7;  fill:none; }
+      .frame2{ stroke:#000; stroke-width:0.35; fill:none; }
+      .block { stroke:#000; stroke-width:0.6;  fill:none; }
+      .dot   { fill:#000; }
+      .t     { font-family:'DejaVu Sans','Liberation Sans',sans-serif; fill:#000; }
+      .pin   { font-size:2.1px; }
+      .val   { font-size:2.15px; }
+      .net   { font-size:2.35px; font-weight:bold; }
+      .sec   { font-size:3.1px; font-weight:bold; }
+      .mod   { font-size:3.3px; font-weight:bold; }
+      .note  { font-size:2.05px; }
+      .tiny  { font-size:1.85px; }
+      .tb    { font-size:2.2px; }
+      .tbb   { font-size:2.9px; font-weight:bold; }
+    </style>
+
+    <!-- ===== УГО по ГОСТ (см. lib/symbols.svg) ===== -->
+    <g id="r"><path class="wire" d="M-6,0H-4.5M4.5,0H6"/><rect class="body" x="-4.5" y="-1.8" width="9" height="3.6"/></g>
+    <g id="c"><path class="wire" d="M-6,0H-1.2M1.2,0H6"/><path class="body" d="M-1.2,-3.5V3.5M1.2,-3.5V3.5"/></g>
+    <g id="ce"><path class="wire" d="M-6,0H-1.4M1.4,0H6"/><path class="body" d="M-1.4,-3.5V3.5"/><path class="body" d="M1.4,-3.5Q3.6,0 1.4,3.5"/><path class="thin" d="M-4.6,-3.2H-2.2M-3.4,-4.4V-2"/></g>
+    <g id="vd"><path class="wire" d="M-6,0H-3M3,0H6"/><path class="body" d="M-3,-3L-3,3L3,0Z"/><path class="body" d="M3,-3V3"/></g>
+    <g id="tvs"><path class="wire" d="M-6,0H-3M3,0H6"/><path class="body" d="M-3,-3L-3,3L-0.6,0Z"/><path class="body" d="M3,-3L3,3L0.6,0Z"/><path class="body" d="M-0.6,-3V3M-0.6,-3H-1.8M-0.6,3H0.6"/></g>
+    <g id="ntc"><path class="wire" d="M-6,0H-4.5M4.5,0H6"/><rect class="body" x="-4.5" y="-1.8" width="9" height="3.6"/><path class="thin" d="M-6,6L6,-6"/><text class="t tiny" x="-8.6" y="-4">-t°</text></g>
+    <g id="gnd"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+    <g id="btn"><path class="wire" d="M-6,0H-2.2M2.2,0H6"/><circle class="dot" cx="-2.2" cy="0" r="0.55"/><circle class="dot" cx="2.2" cy="0" r="0.55"/><path class="body" d="M-2.2,0L2.2,-2.6"/><path class="body" d="M2.2,0V-4.4M0,-4.4H4.4"/></g>
+    <g id="sw"><path class="wire" d="M-6,0H-2M2,0H6"/><circle class="dot" cx="-2" cy="0" r="0.55"/><circle class="dot" cx="2" cy="0" r="0.55"/><path class="body" d="M2,0L-3.4,-4"/></g>
+    <g id="gb"><path class="wire" d="M-6,0H-1.5M1.5,0H6"/><path class="body" d="M-1.5,-4V4M1.5,-2V2"/><path class="thin" d="M-4.4,-4.6H-2.4M-3.4,-5.6V-3.6"/></g>
+    <g id="nc"><path class="body" d="M-1.3,-1.3L1.3,1.3M1.3,-1.3L-1.3,1.3"/></g>
+    <circle id="j" class="dot" r="0.7"/>
+  </defs>
+
+  <!-- ===================== РАМКА ===================== -->
+  <rect class="frame" x="20" y="5" width="395" height="287"/>
+
+  <!-- ===================== 1. ВХОД USB-C ===================== -->
+  <text class="t sec" x="26" y="24">1  ВХОД USB-C</text>
+  <rect class="block" x="26" y="30" width="38" height="68"/>
+  <text class="t pin" x="28" y="35">J1</text>
+  <text class="t pin" x="28" y="39">USB-C</text>
+  <text class="t tiny" x="28" y="43">5.1 кОм на CC</text>
+
+  <text class="t pin" x="62" y="45"  text-anchor="end">VBUS</text>
+  <text class="t pin" x="62" y="55"  text-anchor="end">CC2</text>
+  <text class="t pin" x="62" y="65"  text-anchor="end">CC1</text>
+  <text class="t pin" x="62" y="91"  text-anchor="end">GND</text>
+
+  <!-- VBUS -->
+  <path class="wire" d="M64,44H150"/>
+  <text class="t net" x="118" y="41.6" text-anchor="middle">VBUS</text>
+  <use href="#j" x="92" y="44"/>
+  <use href="#j" x="102" y="44"/>
+
+  <!-- D1 TVS -->
+  <path class="wire" d="M92,44V50M92,62V100"/>
+  <use href="#tvs" transform="translate(92,56) rotate(90)"/>
+  <text class="t val" transform="rotate(-90 89.4,76)" x="89.4" y="76">D1 SMAJ5.0A</text>
+
+  <!-- C1 4.7 мкФ -->
+  <path class="wire" d="M102,44V52M102,64V100"/>
+  <use href="#c" transform="translate(102,58) rotate(90)"/>
+  <text class="t val" transform="rotate(-90 105.4,76)" x="105.4" y="76">C1 4.7 мкФ</text>
+
+  <!-- CC2 -->
+  <path class="wire" d="M64,54H78M78,54V58M78,70V100"/>
+  <use href="#r" transform="translate(78,64) rotate(90)"/>
+  <text class="t val" transform="rotate(-90 81.4,86)" x="81.4" y="86">R1 5.1 кОм</text>
+
+  <!-- CC1 -->
+  <path class="wire" d="M64,64H70M70,64V68M70,80V100"/>
+  <use href="#r" transform="translate(70,74) rotate(90)"/>
+  <text class="t val" transform="rotate(-90 66.6,86)" x="66.6" y="86">R2 5.1 кОм</text>
+
+  <!-- GND шина секции -->
+  <path class="wire" d="M64,90V100H102"/>
+  <use href="#gnd" x="83" y="100"/>
+
+  <!-- ===================== 1а. ДЕЛИТЕЛЬ VBUS ===================== -->
+  <text class="t sec" x="26" y="119">1а  ДЕЛИТЕЛЬ VBUS → GPIO32</text>
+  <path class="wire" d="M30,130H48"/>
+  <text class="t net" x="30" y="128">VBUS</text>
+  <path class="thin" d="M30,128.6H41"/>
+  <use href="#r" transform="translate(54,130)"/>
+  <path class="wire" d="M60,130H70"/>
+  <use href="#j" x="65" y="130"/>
+  <path class="wire" d="M70,130H82"/>
+  <use href="#r" transform="translate(76,130)"/>
+  <path class="wire" d="M88,130V134"/>
+  <use href="#gnd" x="88" y="134"/>
+  <text class="t val" x="54" y="126.4" text-anchor="middle">R3 100 кОм</text>
+  <text class="t val" x="76" y="126.4" text-anchor="middle">R4 100 кОм</text>
+  <!-- отвод -->
+  <path class="wire" d="M65,130V140H72"/>
+  <text class="t net" x="73" y="141">GPIO32</text>
+  <path class="thin" d="M34,144H120"/>
+  <text class="t tiny" x="34" y="147.6">R3=R4=100 кОм: 5.0 В → 2.5 В в точке отвода</text>
+
+  <!-- ===================== 2. MCP73871 ===================== -->
+  <text class="t sec" x="150" y="24">2  MCP73871 — ЗАРЯД + LOAD SHARING (модуль)</text>
+  <rect class="block" x="150" y="30" width="96" height="110"/>
+  <text class="t mod" x="153" y="37">MCP73871</text>
+  <text class="t tiny" x="153" y="41">DS20002090E / AN1260B</text>
+  <text class="t tiny" x="158" y="66">выводы модуля:</text>
+  <text class="t tiny" x="158" y="70">IN, OUT (SYS), BAT, VSS</text>
+  <text class="t tiny" x="158" y="74">PROG1, PROG2, SEL, PROG3</text>
+  <text class="t tiny" x="158" y="78">TE, CE, THERM, STAT1, STAT2</text>
+  <text class="t tiny" x="158" y="82">PG (не исп.), VPCC (внутр.)</text>
+  <text class="t tiny" x="158" y="88">OUT = 3.0–4.9 В, не стабилизирован</text>
+  <text class="t tiny" x="158" y="92">линейный, заряд до 1 А, load sharing</text>
+
+  <!-- левые выводы -->
+  <text class="t pin" x="153" y="47">IN</text>
+  <text class="t pin" x="153" y="101">BAT</text>
+  <text class="t pin" x="153" y="131">VSS</text>
+  <text class="t pin" x="153" y="119">PG</text>
+
+  <path class="wire" d="M150,100H142M142,100V108"/>
+  <text class="t net" x="142" y="112" text-anchor="middle">BAT</text>
+  <path class="thin" d="M138.4,109.4H145.6"/>
+
+  <path class="wire" d="M150,130H144"/>
+  <use href="#gnd" x="144" y="130"/>
+
+  <path class="wire" d="M150,118H146"/>
+  <use href="#nc" transform="translate(144,118)"/>
+  <text class="t tiny" x="139" y="119.5" text-anchor="end">не исп.</text>
+
+  <!-- правые выводы -->
+  <text class="t pin" x="243" y="61" text-anchor="end">OUT</text>
+  <text class="t pin" x="243" y="89" text-anchor="end">STAT1 / LBO</text>
+  <text class="t pin" x="243" y="97" text-anchor="end">STAT2</text>
+
+  <path class="wire" d="M246,60H254M254,60V56"/>
+  <text class="t net" x="254" y="54" text-anchor="middle">OUT</text>
+  <path class="thin" d="M250.4,56H257.6"/>
+
+  <!-- STAT1: подтяжка вверх + адресная метка -->
+  <path class="wire" d="M246,88H262"/>
+  <use href="#j" x="256" y="88"/>
+  <path class="wire" d="M256,88V86M256,74V70"/>
+  <use href="#r" transform="translate(256,80) rotate(90)"/>
+  <path class="thin" d="M252.4,70H259.6"/>
+  <text class="t net" x="256" y="68" text-anchor="middle">3V3</text>
+  <text class="t val" transform="rotate(-90 259.4,84)" x="259.4" y="84">R9 10 кОм</text>
+  <path class="dash" d="M262,88H266"/>
+  <text class="t net" x="267" y="89">GPIO25</text>
+
+  <!-- STAT2: подтяжка вниз + метка -->
+  <path class="wire" d="M246,96H262"/>
+  <use href="#j" x="252" y="96"/>
+  <path class="wire" d="M252,96V100M252,112V116"/>
+  <use href="#r" transform="translate(252,106) rotate(90)"/>
+  <path class="thin" d="M248.4,116H255.6"/>
+  <text class="t net" x="252" y="120" text-anchor="middle">3V3</text>
+  <text class="t val" transform="rotate(-90 248.6,108)" x="248.6" y="108" text-anchor="middle">R10 10 кОм</text>
+  <path class="dash" d="M262,96H266"/>
+  <text class="t net" x="267" y="97">GPIO26</text>
+
+  <!-- нижние выводы: программирование -->
+  <g class="t pin" text-anchor="middle">
+    <text x="158" y="137">PROG1</text>
+    <text x="170" y="137">PROG2</text>
+    <text x="182" y="137">SEL</text>
+    <text x="194" y="137">PROG3</text>
+    <text x="206" y="137">TE</text>
+    <text x="218" y="137">CE</text>
+    <text x="232" y="137">THERM</text>
+  </g>
+
+  <g>
+    <!-- PROG1 1 кОм -->
+    <path class="wire" d="M158,140V146M158,158V164"/>
+    <use href="#r" transform="translate(158,152) rotate(90)"/>
+    <use href="#gnd" x="158" y="164"/>
+    <text class="t val" transform="rotate(-90 155.2,158)" x="155.2" y="158" text-anchor="middle">R14 1 кОм</text>
+
+    <!-- PROG2 0 Ом на 3V3 = 500 мА -->
+    <path class="wire" d="M170,140V146M170,158V162"/>
+    <use href="#r" transform="translate(170,152) rotate(90)"/>
+    <text class="t net" x="170" y="167" text-anchor="middle">3V3</text>
+    <path class="thin" d="M166.4,164.6H173.6"/>
+    <text class="t val" transform="rotate(-90 167.2,158)" x="167.2" y="158" text-anchor="middle">R15 0 Ом</text>
+
+    <!-- SEL 0 Ом -->
+    <path class="wire" d="M182,140V146M182,158V164"/>
+    <use href="#r" transform="translate(182,152) rotate(90)"/>
+    <use href="#gnd" x="182" y="164"/>
+    <text class="t val" transform="rotate(-90 179.2,158)" x="179.2" y="158" text-anchor="middle">R16 0 Ом</text>
+
+    <!-- PROG3 10 кОм -->
+    <path class="wire" d="M194,140V146M194,158V164"/>
+    <use href="#r" transform="translate(194,152) rotate(90)"/>
+    <use href="#gnd" x="194" y="164"/>
+    <text class="t val" transform="rotate(-90 191.2,158)" x="191.2" y="158" text-anchor="middle">R17 10 кОм</text>
+
+    <!-- TE 0 Ом -->
+    <path class="wire" d="M206,140V146M206,158V164"/>
+    <use href="#r" transform="translate(206,152) rotate(90)"/>
+    <use href="#gnd" x="206" y="164"/>
+    <text class="t val" transform="rotate(-90 203.2,158)" x="203.2" y="158" text-anchor="middle">R18 0 Ом</text>
+
+    <!-- CE → 3V3 -->
+    <path class="wire" d="M218,140V146"/>
+    <path class="thin" d="M214.4,146H221.6"/>
+    <text class="t net" x="218" y="150" text-anchor="middle">3V3</text>
+
+    <!-- THERM NTC -->
+    <path class="wire" d="M232,140V146M232,160V164"/>
+    <use href="#ntc" transform="translate(232,153) rotate(90)"/>
+    <use href="#gnd" x="232" y="164"/>
+    <text class="t val" transform="rotate(-90 238.6,158)" x="238.6" y="158" text-anchor="middle">RK1 10 кОм</text>
+  </g>
+
+  <text class="t tiny" x="150" y="174">R(PROG1)=1 кОм → 1 А; R(PROG3)=10 кОм → 100 мА; SEL=0 → USB; TE=0 → таймер вкл.</text>
+
+  <!-- ===================== 3. АКБ + BMS ===================== -->
+  <text class="t sec" x="26" y="164">3  АКБ 18650 + BMS 4.28 В</text>
+  <use href="#gb" transform="translate(40,192) rotate(90)"/>
+  <text class="t val" x="40" y="209" text-anchor="middle">GB1 18650</text>
+
+  <rect class="block" x="58" y="178" width="38" height="30"/>
+  <text class="t pin" x="60" y="183">BMS</text>
+  <text class="t tiny" x="60" y="186.5">4.28 В</text>
+  <text class="t tiny" x="60" y="190">charge</text>
+  <text class="t tiny" x="60" y="193">+ disch.</text>
+
+  <path class="wire" d="M40,186H58M40,198H58"/>
+  <text class="t tiny" x="56" y="184.6" text-anchor="end">B+</text>
+  <text class="t tiny" x="56" y="200.6" text-anchor="end">B-</text>
+  <path class="wire" d="M96,186H110"/>
+  <text class="t tiny" x="98" y="184.6">P+</text>
+  <path class="wire" d="M96,198H104V202"/>
+  <use href="#gnd" x="104" y="202"/>
+  <text class="t tiny" x="98" y="200.6">P-</text>
+
+  <path class="wire" d="M110,186V190"/>
+  <text class="t net" x="110" y="194" text-anchor="middle">BAT</text>
+  <path class="thin" d="M106.4,191.4H113.6"/>
+
+  <!-- делитель BAT -->
+  <path class="wire" d="M30,216H44"/>
+  <text class="t net" x="30" y="214">BAT</text>
+  <path class="thin" d="M30,214.6H40"/>
+  <use href="#r" transform="translate(50,216)"/>
+  <path class="wire" d="M56,216H62"/>
+  <use href="#j" x="62" y="216"/>
+  <path class="wire" d="M62,216H68"/>
+  <use href="#r" transform="translate(74,216)"/>
+  <path class="wire" d="M80,216H86"/>
+  <text class="t val" x="50" y="212.4" text-anchor="middle">R5 100 кОм</text>
+  <text class="t val" x="74" y="212.4" text-anchor="middle">R6 100 кОм</text>
+  <!-- C6 -->
+  <path class="wire" d="M86,216V220M86,232V236"/>
+  <use href="#c" transform="translate(86,226) rotate(90)"/>
+  <use href="#gnd" x="86" y="236"/>
+  <text class="t val" transform="rotate(-90 89.4,228)" x="89.4" y="228" text-anchor="middle">100 нФ</text>
+  <!-- отвод GPIO34 -->
+  <path class="wire" d="M62,216V226H68"/>
+  <text class="t net" x="69" y="227">GPIO34</text>
+  <text class="t tiny" x="30" y="243">BMS версии 4.28 В, не 3.75 В; C6 — 100 нФ.</text>
+
+  <!-- ===================== 4. MT3608 ===================== -->
+  <text class="t sec" x="286" y="24">4  MT3608 — ПОВЫШЕНИЕ ДО 5 В</text>
+  <rect class="block" x="286" y="30" width="66" height="70"/>
+  <text class="t mod" x="289" y="37">MT3608</text>
+  <text class="t tiny" x="289" y="41">boost, 5.35 В</text>
+  <text class="t tiny" x="289" y="44.5">Iq 1.6–2.2 мА</text>
+  <text class="t tiny" x="289" y="50">входной ключ не нужен:</text>
+  <text class="t tiny" x="289" y="53.5">load sharing внутри MCP</text>
+
+  <text class="t pin" x="289" y="61">IN</text>
+  <text class="t pin" x="289" y="89">GND</text>
+  <text class="t pin" x="349" y="61" text-anchor="end">OUT</text>
+
+  <path class="wire" d="M286,60H280M280,60V54"/>
+  <text class="t net" x="280" y="52" text-anchor="middle">OUT</text>
+  <path class="thin" d="M276.4,54H283.6"/>
+
+  <path class="wire" d="M286,88H282"/>
+  <use href="#gnd" x="282" y="88"/>
+
+  <path class="wire" d="M352,60H358M358,60V54"/>
+  <text class="t net" x="358" y="52" text-anchor="middle">5V</text>
+  <path class="thin" d="M354.4,54H361.6"/>
+
+  <!-- ===================== 4а. КОНДЕНСАТОРЫ ===================== -->
+  <text class="t sec" x="286" y="108">4а  КОНДЕНСАТОРЫ ПИТАНИЯ</text>
+  <!-- C2 on OUT -->
+  <path class="wire" d="M288,118H296M296,118V120M296,132V136"/>
+  <text class="t net" x="288" y="116">OUT</text>
+  <path class="thin" d="M288,116.6H296"/>
+  <use href="#c" transform="translate(296,126) rotate(90)"/>
+  <use href="#gnd" x="296" y="136"/>
+  <text class="t val" transform="rotate(-90 299.4,128)" x="299.4" y="128" text-anchor="middle">C3 10 мкФ</text>
+
+  <!-- C4/C5 on 5V -->
+  <path class="wire" d="M316,118H324M324,118V120M324,132V136"/>
+  <text class="t net" x="316" y="116">5V</text>
+  <path class="thin" d="M316,116.6H324"/>
+  <use href="#c" transform="translate(324,126) rotate(90)"/>
+  <use href="#gnd" x="324" y="136"/>
+  <text class="t val" transform="rotate(-90 327.4,128)" x="327.4" y="128" text-anchor="middle">C4 470 мкФ</text>
+
+  <path class="wire" d="M342,118H350M350,118V120M350,132V136"/>
+  <text class="t net" x="342" y="116">5V</text>
+  <path class="thin" d="M342,116.6H350"/>
+  <use href="#c" transform="translate(350,126) rotate(90)"/>
+  <use href="#gnd" x="350" y="136"/>
+  <text class="t val" transform="rotate(-90 346.6,128)" x="346.6" y="128" text-anchor="middle">C5 10 мкФ</text>
+
+  <!-- ===================== 5. ESP32 DevKit ===================== -->
+  <text class="t sec" x="362" y="24">5  ESP32 DevKit V1</text>
+  <text class="t tiny" x="362" y="27.6">5V → AMS1117 → 3.3 В</text>
+  <rect class="block" x="362" y="30" width="52" height="202"/>
+
+  <g class="t pin">
+    <text x="366" y="47">5V</text>
+    <text x="366" y="59">GND</text>
+    <text x="366" y="71">3V3</text>
+    <text x="366" y="93">GPIO32</text><text class="t tiny" x="386" y="93">VBUS</text>
+    <text x="366" y="105">GPIO34</text><text class="t tiny" x="386" y="105">BAT</text>
+    <text x="366" y="119">GPIO25</text><text class="t tiny" x="386" y="119">STAT1</text>
+    <text x="366" y="131">GPIO26</text><text class="t tiny" x="386" y="131">STAT2</text>
+    <text x="366" y="151">GPIO4</text><text class="t tiny" x="386" y="151">BTN1</text>
+    <text x="366" y="163">GPIO14</text><text class="t tiny" x="386" y="163">BTN2</text>
+    <text x="366" y="179">GPIO21</text><text class="t tiny" x="386" y="179">SDA</text>
+    <text x="366" y="191">GPIO22</text><text class="t tiny" x="386" y="191">SCL</text>
+    <text x="366" y="209">GPIO27</text><text class="t tiny" x="386" y="209">S1</text>
+  </g>
+  <g class="wire">
+    <path d="M362,47H357M362,59H357M362,71H357M362,93H357M362,105H357M362,119H357M362,131H357"/>
+    <path d="M362,151H357M362,163H357M362,179H357M362,191H357M362,209H357"/>
+  </g>
+  <text class="t tiny" x="366" y="224">I²C 400 кГц; порядок</text>
+  <text class="t tiny" x="366" y="227.4">выводов условный</text>
+
+  <!-- ===================== 6. OLED ===================== -->
+  <text class="t sec" x="150" y="190">6  SSD1306 128×64, I²C 0x3C</text>
+  <rect class="block" x="152" y="198" width="62" height="38"/>
+  <text class="t mod" x="155" y="204">OLED</text>
+  <text class="t tiny" x="155" y="207.6">128×64, 0x3C</text>
+  <text class="t tiny" x="155" y="211">10–15 мА</text>
+
+  <text class="t pin" x="211" y="207" text-anchor="end">VCC</text>
+  <text class="t pin" x="211" y="215" text-anchor="end">SDA</text>
+  <text class="t pin" x="211" y="223" text-anchor="end">SCL</text>
+  <text class="t pin" x="211" y="231" text-anchor="end">GND</text>
+
+  <path class="wire" d="M214,206H218V196"/>
+  <path class="wire" d="M218,196H230"/>
+  <use href="#j" x="224" y="196"/>
+  <text class="t net" x="224" y="192" text-anchor="middle">3V3</text>
+  <path class="thin" d="M220,192.6H228"/>
+
+  <!-- SDA -->
+  <path class="wire" d="M214,214H228"/>
+  <use href="#j" x="224" y="214"/>
+  <path class="wire" d="M224,214V212M224,200V196"/>
+  <use href="#r" transform="translate(224,206) rotate(90)"/>
+  <text class="t net" x="230" y="215">SDA</text>
+
+  <!-- SCL -->
+  <path class="wire" d="M214,222H236"/>
+  <use href="#j" x="230" y="222"/>
+  <path class="wire" d="M230,222V220M230,208V196"/>
+  <use href="#r" transform="translate(230,214) rotate(90)"/>
+  <text class="t net" x="237" y="223">SCL</text>
+
+  <!-- GND -->
+  <path class="wire" d="M214,230H220V234"/>
+  <use href="#gnd" x="220" y="234"/>
+  <text class="t tiny" x="152" y="242">R7, R8 — 4.7 кОм (подтяжки I²C)</text>
+
+  <!-- ===================== 7. КНОПКИ + ПРЕДОХРАНИТЕЛЬ ===================== -->
+  <text class="t sec" x="252" y="147">7  КНОПКИ, S1</text>
+
+  <!-- X2 BTN1 -->
+  <rect class="block" x="252" y="158" width="30" height="18"/>
+  <text class="t pin" x="254" y="163">X2 BTN1</text>
+  <path class="wire" d="M282,164H288"/>
+  <path class="wire" d="M282,172H316"/>
+  <text class="t tiny" x="279" y="165.6" text-anchor="end">1</text>
+  <text class="t tiny" x="279" y="173.6" text-anchor="end">2</text>
+
+  <!-- подтяжка BTN1 + метка -->
+  <use href="#j" x="288" y="164"/>
+  <path class="wire" d="M288,164V162M288,150V144"/>
+  <use href="#r" transform="translate(288,156) rotate(90)"/>
+  <text class="t net" x="288" y="142" text-anchor="middle">3V3</text>
+  <text class="t tiny" x="292" y="158">R11 10 кОм</text>
+  <path class="thin" d="M284.4,143.4H291.6"/>
+  <path class="wire" d="M288,164H294"/>
+  <text class="t net" x="295" y="165">GPIO4</text>
+
+  <!-- полюс 1 -->
+  <use href="#sw" transform="translate(322,172)"/>
+  <path class="wire" d="M328,172H334"/>
+  <use href="#gnd" x="334" y="172"/>
+
+  <!-- X3 BTN2 -->
+  <rect class="block" x="252" y="186" width="30" height="18"/>
+  <text class="t pin" x="254" y="191">X3 BTN2</text>
+  <path class="wire" d="M282,192H292"/>
+  <path class="wire" d="M282,200H290"/>
+  <text class="t tiny" x="279" y="193.6" text-anchor="end">1</text>
+  <text class="t tiny" x="279" y="201.6" text-anchor="end">2</text>
+
+  <use href="#j" x="292" y="192"/>
+  <path class="wire" d="M292,192V190M292,178V174"/>
+  <use href="#r" transform="translate(292,184) rotate(90)"/>
+  <text class="t net" x="292" y="170" text-anchor="middle">3V3</text>
+  <text class="t tiny" x="296" y="180">R12 10 кОм</text>
+  <path class="thin" d="M288.4,171H295.6"/>
+  <path class="wire" d="M292,192H300"/>
+  <text class="t net" x="301" y="193">GPIO14</text>
+
+  <use href="#gnd" x="290" y="200"/>
+
+  <!-- полюс 2 + GPIO27 -->
+  <text class="t net" x="252" y="216">GPIO27</text>
+  <path class="thin" d="M252,216.6H268"/>
+  <path class="wire" d="M270,214H316"/>
+  <use href="#j" x="264" y="214"/>
+  <use href="#sw" transform="translate(322,214)"/>
+  <path class="wire" d="M328,214H334"/>
+  <use href="#gnd" x="334" y="214"/>
+  <!-- подтяжка GPIO27 -->
+  <path class="wire" d="M264,214V212M264,200V196"/>
+  <use href="#r" transform="translate(264,206) rotate(90)"/>
+  <text class="t net" x="264" y="194" text-anchor="middle">3V3</text>
+  <text class="t tiny" x="268" y="206">R13 10 кОм</text>
+  <path class="thin" d="M260.4,195.4H267.6"/>
+
+  <!-- механическая связь полюсов -->
+  <path class="dash" d="M318,176V210"/>
+  <text class="t tiny" x="320" y="194">S1</text>
+  <text class="t tiny" x="252" y="241">S1 — DPDT: полюс 1 рвёт BTN1, полюс 2 — GPIO27 (pull-up 10 кОм).</text>
+
+  <!-- ===================== ПРИМЕЧАНИЯ ===================== -->
+  <text class="t sec" x="24" y="252">ПРИМЕЧАНИЯ</text>
+  <g class="t note">
+    <text x="24" y="257.4">1. Номиналы — по DS20002090E и AN1260B (Microchip): Iзар = 1000/R(PROG1) мА; 1 кОм → 1 А; Iтерм = 1000/R(PROG3) мА; 10 кОм → 100 мА.</text>
+    <text x="24" y="261.0">2. PROG2 при SEL=0 (USB): 0 Ом на 3V3 → 500 мА, на GND → 100 мА. SEL=1 — адаптер, вход до 1.8 А, заряд до 1 А.</text>
+    <text x="24" y="264.6">3. TE=0 → встроенный таймер включён (опция 4/6/8 ч по суффиксу), TE=1 → выключен. CE=1 → заряд разрешён; на многих модулях CE прибит к IN.</text>
+    <text x="24" y="268.2">4. STAT1/STAT2 — открытый сток, подтяжка 10 кОм к 3V3; пунктир = опция, только если пятаки выведены. STAT1 совмещён с LBO.</text>
+    <text x="24" y="271.8">5. THERM: NTC 10 кОм, окно 0.25–1.23 В (50 мкА). Если NTC не нужен — 10 кОм на GND (эмуляция +25 °C).</text>
+    <text x="24" y="275.4">6. VBUS-сенсор берётся до модуля, иначе «USB» на экране будет всегда. BAT-делитель 100k/100k + 100 нФ: 4.2 В → 2.1 В (ADC1).</text>
+    <text x="24" y="279.0">7. Модули (MCP73871, MT3608, BMS, DevKit) показаны блоками с выводами; распайку клона (SEL/PROG1/PROG2/STAT, CC-резисторы) проверять на плате.</text>
+    <text x="24" y="282.6">8. Земли: единая точка GND на макетке (звездой), силовые и сигнальные — отдельными проводами к ней.</text>
+    <text x="24" y="286.2">9. Масштаб 1:1, размеры в мм. Символы — по ГОСТ 2.721-74, 2.727-68, 2.728-74, 2.730-73; правила — ГОСТ 2.702-2011.</text>
+  </g>
+
+  <!-- ===================== ШТАМП (ГОСТ 2.104, упрощённо) ===================== -->
+  <rect class="frame2" x="230" y="245" width="185" height="47"/>
+  <g class="frame2">
+    <path d="M230,253H415"/>
+    <path d="M230,277H415"/>
+    <path d="M345,253V292"/>
+    <path d="M250,245V253M290,245V253M380,245V253"/>
+    <path d="M345,265H415M345,277H415"/>
+    <path d="M380,253V292"/>
+  </g>
+  <g class="t tb">
+    <text x="233" y="250.6">Изм.</text>
+    <text x="253" y="250.6">Лист</text>
+    <text x="293" y="250.6">№ докум.</text>
+    <text x="383" y="250.6">Подп.</text>
+    <text x="348" y="259">Лит.</text>
+    <text x="348" y="270">Масса</text>
+    <text x="348" y="281">Масштаб</text>
+    <text x="384" y="259">—</text>
+    <text x="384" y="270">—</text>
+    <text x="384" y="281">1:1</text>
+    <text x="233" y="266">Питание кнопки: MCP73871 + MT3608</text>
+    <text x="233" y="271">Схема электрическая принципиальная</text>
+    <text x="233" y="276" class="t tiny">Вариант 4 (резервный путь S7), прототип. Обозначение не присвоено.</text>
+    <text x="233" y="284">Разраб. —</text>
+    <text x="233" y="289">Пров. —</text>
+    <text x="348" y="284">Лист 1</text>
+    <text x="348" y="289">Листов 1</text>
+    <text x="384" y="289">2026-12-09</text>
+  </g>
+</svg>
