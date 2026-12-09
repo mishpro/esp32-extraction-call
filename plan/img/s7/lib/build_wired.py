@@ -43,13 +43,15 @@ def block(x1, y1, x2, y2, title, sub=()):
         text(x1 + 2.6, y1 + 9.4 + i * 3.2, s, cls="t tiny")
 
 
-def res_v(x, ytop, ybot, label=None):
+def res_v(x, ytop, ybot, label=None, dashed=False):
     """Резистор: корпус фиксированные 12 мм по центру пролёта."""
     c = (ytop + ybot) / 2
     b1, b2 = c - 6, c + 6
-    wire((x, ytop), (x, b1)); wire((x, b2), (x, ybot))
+    cls = "dash" if dashed else "wire"
+    wire((x, ytop), (x, b1), cls=cls); wire((x, b2), (x, ybot), cls=cls)
     links.append(((x, ytop), (x, ybot)))
-    out.append('<rect class="body" x="%s" y="%s" width="3.6" height="12"/>' % (x - 1.8, b1))
+    out.append('<rect class="%s" x="%s" y="%s" width="3.6" height="12"/>'
+               % ("bodyd" if dashed else "body", x - 1.8, b1))
     bodies.append((x - 1.8, b1, x + 1.8, b2))
     if label:
         text(x - 2.8, c + 5, label, cls="t val", anchor="middle", rot=-90)
@@ -134,7 +136,7 @@ def build():
     for n, x, lab in (("VSS", 144, "VSS"), ("PROG1", 156, "PROG1"), ("PROG2", 168, "PROG2"),
                       ("SEL", 180, "SEL"), ("PROG3", 192, "PROG3"), ("TE", 204, "TE"),
                       ("THERM", 216, "THERM"), ("CE", 228, "CE"),
-                      ("STAT1", 240, "STAT1"), ("STAT2", 252, "STAT2")):
+                      ("STAT1", 240, "STAT1*"), ("STAT2", 252, "STAT2*")):
         pin("U1." + n, x, 68)
         plabel(x, 76, lab, "middle")
     wire((144, 68), (144, GND_T))
@@ -142,9 +144,7 @@ def build():
         res_v(x, GND_T, 68, "R" + str(6 + (x - 156) // 12) + " " + lab)
     ntc_v(216, GND_T, 68, "NTC 10к")
     wire((228, 68), (228, P3))
-    res_v(240, P3, 68, "R12 10к"); res_v(252, P3, 68, "R13 10к")
-    wire((240, 68), (240, 62), cls="dash")
-    wire((252, 68), (252, 62), cls="dash")
+    res_v(240, P3, 68, "R12 10к", dashed=True); res_v(252, P3, 68, "R13 10к", dashed=True)
 
     # BAT
     wire((96, 265), (104, 265)); wire((104, 265), (104, 130)); wire((104, 130), (136, 130))
@@ -198,8 +198,8 @@ def build():
         pin("U3." + n, 474, y)
         plabel(477, y + 1, n)
     wire((474, 330), (474, GND_B))
-    wire((474, 110), (468, 110), cls="dash"); text(466, 111, "GPIO25", cls="t net", anchor="end")
-    wire((474, 120), (468, 120), cls="dash"); text(466, 121, "GPIO26", cls="t net", anchor="end")
+    wire((474, 110), (466, 110), cls="dash")
+    wire((474, 120), (466, 120), cls="dash")
 
     # сигналы OLED/кнопок
     wire((398, 105), (430, 105)); wire((430, 105), (430, 140)); wire((430, 140), (474, 140))
@@ -219,7 +219,7 @@ def build():
     for i, line in enumerate([
         "1. Земля — две шины (сверху и снизу), соединены проводом справа; это одна цепь GND.",
         "2. 3V3 — от пина DevKit (AMS1117); 5V — от MT3608 напрямую в пин 5V DevKit.",
-        "3. STAT1/STAT2 — пунктир: идут на GPIO25/26, опция, только если пятаки модуля выведены.",
+        "3. Пунктир — опция: STAT1*/STAT2*, R12/R13 и провода на GPIO25/26 ставятся вместе и только при наличии пятаков.",
         "4. R6 1 кОм → 1 А заряда; R10 10 кОм → 100 мА; R7/R8/R11 = 0 Ом — перемычка (можно проводом).",
         "5. Делители: R3/R4 (VBUS→GPIO32) и R5/R6 (BAT→GPIO34), 100 кОм; 100 нФ на BAT; R14/R15 = 4.7 кОм (I²C).",
         "6. Точка — узел соединения; пересечение без точки не соединяет.",
@@ -258,6 +258,7 @@ head = '''<?xml version="1.0" encoding="UTF-8"?>
 <defs><style>
 .wire{stroke:#000;stroke-width:0.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .body{stroke:#000;stroke-width:0.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bodyd{stroke:#000;stroke-width:0.5;fill:none;stroke-dasharray:1.6 1.1}
 .thin{stroke:#000;stroke-width:0.25;fill:none}
 .dash{stroke:#000;stroke-width:0.35;fill:none;stroke-dasharray:1.4 1.0}
 .block{stroke:#000;stroke-width:0.6;fill:none}

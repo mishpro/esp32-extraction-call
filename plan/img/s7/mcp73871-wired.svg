@@ -4,6 +4,7 @@
 <defs><style>
 .wire{stroke:#000;stroke-width:0.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .body{stroke:#000;stroke-width:0.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bodyd{stroke:#000;stroke-width:0.5;fill:none;stroke-dasharray:1.6 1.1}
 .thin{stroke:#000;stroke-width:0.25;fill:none}
 .dash{stroke:#000;stroke-width:0.35;fill:none;stroke-dasharray:1.4 1.0}
 .block{stroke:#000;stroke-width:0.6;fill:none}
@@ -72,8 +73,8 @@
 <text class="t pin" x="204" y="76" text-anchor="middle">TE</text>
 <text class="t pin" x="216" y="76" text-anchor="middle">THERM</text>
 <text class="t pin" x="228" y="76" text-anchor="middle">CE</text>
-<text class="t pin" x="240" y="76" text-anchor="middle">STAT1</text>
-<text class="t pin" x="252" y="76" text-anchor="middle">STAT2</text>
+<text class="t pin" x="240" y="76" text-anchor="middle">STAT1*</text>
+<text class="t pin" x="252" y="76" text-anchor="middle">STAT2*</text>
 <path class="wire" d="M144,68 L144,36"/>
 <path class="wire" d="M156,36 L156,46.0"/>
 <path class="wire" d="M156,58.0 L156,68"/>
@@ -101,16 +102,14 @@
 <path class="thin" d="M210.4,60.0L221.6,44.0"/>
 <text class="t val" x="213.2" y="57.0" text-anchor="middle" transform="rotate(-90 213.2,57.0)">NTC 10к</text>
 <path class="wire" d="M228,68 L228,24"/>
-<path class="wire" d="M240,24 L240,40.0"/>
-<path class="wire" d="M240,52.0 L240,68"/>
-<rect class="body" x="238.2" y="40.0" width="3.6" height="12"/>
+<path class="dash" d="M240,24 L240,40.0"/>
+<path class="dash" d="M240,52.0 L240,68"/>
+<rect class="bodyd" x="238.2" y="40.0" width="3.6" height="12"/>
 <text class="t val" x="237.2" y="51.0" text-anchor="middle" transform="rotate(-90 237.2,51.0)">R12 10к</text>
-<path class="wire" d="M252,24 L252,40.0"/>
-<path class="wire" d="M252,52.0 L252,68"/>
-<rect class="body" x="250.2" y="40.0" width="3.6" height="12"/>
+<path class="dash" d="M252,24 L252,40.0"/>
+<path class="dash" d="M252,52.0 L252,68"/>
+<rect class="bodyd" x="250.2" y="40.0" width="3.6" height="12"/>
 <text class="t val" x="249.2" y="51.0" text-anchor="middle" transform="rotate(-90 249.2,51.0)">R13 10к</text>
-<path class="dash" d="M240,68 L240,62"/>
-<path class="dash" d="M252,68 L252,62"/>
 <path class="wire" d="M96,265 L104,265"/>
 <path class="wire" d="M104,265 L104,130"/>
 <path class="wire" d="M104,130 L136,130"/>
@@ -183,10 +182,8 @@
 <text class="t pin" x="477" y="311">GPIO32</text>
 <text class="t pin" x="477" y="321">5V</text>
 <path class="wire" d="M474,330 L474,340"/>
-<path class="dash" d="M474,110 L468,110"/>
-<text class="t net" x="466" y="111" text-anchor="end">GPIO25</text>
-<path class="dash" d="M474,120 L468,120"/>
-<text class="t net" x="466" y="121" text-anchor="end">GPIO26</text>
+<path class="dash" d="M474,110 L466,110"/>
+<path class="dash" d="M474,120 L466,120"/>
 <path class="wire" d="M398,105 L430,105"/>
 <path class="wire" d="M430,105 L430,140"/>
 <path class="wire" d="M430,140 L474,140"/>
@@ -221,7 +218,7 @@
 <text class="t sec" x="24" y="362">ПРИМЕЧАНИЯ</text>
 <text class="t tiny" x="24" y="368.0">1. Земля — две шины (сверху и снизу), соединены проводом справа; это одна цепь GND.</text>
 <text class="t tiny" x="24" y="372.4">2. 3V3 — от пина DevKit (AMS1117); 5V — от MT3608 напрямую в пин 5V DevKit.</text>
-<text class="t tiny" x="24" y="376.8">3. STAT1/STAT2 — пунктир: идут на GPIO25/26, опция, только если пятаки модуля выведены.</text>
+<text class="t tiny" x="24" y="376.8">3. Пунктир — опция: STAT1*/STAT2*, R12/R13 и провода на GPIO25/26 ставятся вместе и только при наличии пятаков.</text>
 <text class="t tiny" x="24" y="381.2">4. R6 1 кОм → 1 А заряда; R10 10 кОм → 100 мА; R7/R8/R11 = 0 Ом — перемычка (можно проводом).</text>
 <text class="t tiny" x="24" y="385.6">5. Делители: R3/R4 (VBUS→GPIO32) и R5/R6 (BAT→GPIO34), 100 кОм; 100 нФ на BAT; R14/R15 = 4.7 кОм (I²C).</text>
 <text class="t tiny" x="24" y="390.0">6. Точка — узел соединения; пересечение без точки не соединяет.</text>
