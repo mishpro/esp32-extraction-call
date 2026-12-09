@@ -183,7 +183,9 @@
 <text class="t pin" x="477" y="321">5V</text>
 <path class="wire" d="M474,330 L474,340"/>
 <path class="dash" d="M474,110 L466,110"/>
+<text class="t net" x="464" y="111" text-anchor="end">← STAT1</text>
 <path class="dash" d="M474,120 L466,120"/>
+<text class="t net" x="464" y="121" text-anchor="end">← STAT2</text>
 <path class="wire" d="M398,105 L430,105"/>
 <path class="wire" d="M430,105 L430,140"/>
 <path class="wire" d="M430,140 L474,140"/>

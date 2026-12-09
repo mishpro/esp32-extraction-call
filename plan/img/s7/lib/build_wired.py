@@ -198,8 +198,8 @@ def build():
         pin("U3." + n, 474, y)
         plabel(477, y + 1, n)
     wire((474, 330), (474, GND_B))
-    wire((474, 110), (466, 110), cls="dash")
-    wire((474, 120), (466, 120), cls="dash")
+    wire((474, 110), (466, 110), cls="dash"); text(464, 111, "← STAT1", cls="t net", anchor="end")
+    wire((474, 120), (466, 120), cls="dash"); text(464, 121, "← STAT2", cls="t net", anchor="end")
 
     # сигналы OLED/кнопок
     wire((398, 105), (430, 105)); wire((430, 105), (430, 140)); wire((430, 140), (474, 140))
