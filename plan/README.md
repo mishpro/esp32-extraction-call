@@ -108,15 +108,19 @@ S0–S3 = MVP, S4 — обратный путь (закрыт 2026-11-26), S5 �
 | `plan/schema/validate_examples.py` | проверяет схему по примерам из `drafts/Протокол.md` |
 | `plan/schema/README.md` | как пользоваться схемой и как она связана с кодом |
 | `plan/hardware-probe.md` | результаты опроса платы — заполняется на S0 |
-| `plan/img/s7/` | схемы S7: power path и sense/fuse (SVG) |
+| `plan/img/s7/` | все листы S7 (SVG) и PNG-превью рядом с каждым |
 | `plan/img/s7/mcp73871-full-schematic.svg` | лист Э3 варианта 4: USB-C, MCP73871, АКБ+BMS, DPDT, MT3608, DevKit, OLED, кнопки |
-| `plan/img/s7/mcp73871-wired.svg` | проводная версия листа Э3: все цепи линиями, шины GND/3V3, 5 В напрямую, штамп и примечания |
+| `plan/img/s7/mcp73871-wired.svg` | проводная версия листа Э3: все цепи линиями, шины GND/3V3, 5 В напрямую, шапка и примечания |
 | `plan/img/s7/bq25185-wired.svg` | лист варианта 2: bq25185 (5 В boost на плате) |
 | `plan/img/s7/bq24074-wired.svg` | лист варианта 1: Adafruit 4755 (bq24074) + MT3608 |
 | `plan/img/s7/diy-wired.svg` | лист DIY-стенда ADR-0028: USB-C, TP4056, ключ, MT3608 |
 | `plan/img/s7/lib/schematic.py` | библиотека скилла `svg-electric-schematics` (символы, сборка, проверки) |
+| `plan/img/s7/lib/build_bq25185.py` | генератор листа варианта 2 (bq25185) |
+| `plan/img/s7/lib/build_bq24074.py` | генератор листа варианта 1 (bq24074 + MT3608) |
+| `plan/img/s7/lib/build_diy.py` | генератор листа DIY-стенда (ADR-0028) |
 | `plan/img/s7/lib/build_wired.py` | генератор проводного листа (координаты в мм, проверка висячих концов) |
 | `plan/img/s7/lib/symbols.svg` | библиотека УГО по ГОСТ для схем проекта (`<symbol>`-набор для переиспользования) |
+| `tools/check_doc_links.py` | проверяет, что все ссылки на картинки в документации живые |
 | `AGENTS.md` (корень репозитория) | инструкции для агента: что читать первым, что не читать, команды тестов, правила |
 
 ## 9. Структура репозитория (вне `plan/`)
