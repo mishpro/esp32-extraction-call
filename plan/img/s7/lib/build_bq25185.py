@@ -42,7 +42,7 @@ s.pin("U1.SYS", 190, 66); s.pin("U1.5V", 190, 86)
 s.text(113, 59, "IN"); s.text(113, 109, "BAT")
 s.text(150, 127, "GND", cls="pin", anchor="middle")
 s.text(187, 65, "SYS", cls="pin", anchor="end"); s.text(187, 85, "5V", cls="pin", anchor="end")
-s.wire((150, 130), (150, GND))
+s.wire((150, 130), (150, 136)); s.gnd(150, 136)
 s.nc(196, 66); s.text(199, 64, "SYS не используется: 5 В уже с модуля", cls="tiny")
 s.wire((190, 86), (198, 86)); s.net_flag(198, 86, "5V → DevKit", "r")
 
