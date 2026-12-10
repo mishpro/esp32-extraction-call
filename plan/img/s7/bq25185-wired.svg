@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<defs><style>
+.wire{stroke:#000;stroke-width:0.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.body{stroke:#000;stroke-width:0.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bodyd{stroke:#000;stroke-width:0.5;fill:none;stroke-dasharray:1.6 1.1}
+.thin{stroke:#000;stroke-width:0.25;fill:none}
+.frame{stroke:#000;stroke-width:0.7;fill:none}
+.block{stroke:#000;stroke-width:0.6;fill:none}
+.dash{stroke:#000;stroke-width:0.35;fill:none;stroke-dasharray:1.4 1.0}
+.t{font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.pin{font-size:1.9px;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.val{font-size:1.9px;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.net{font-size:2.2px;font-weight:bold;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.mod{font-size:2.6px;font-weight:bold;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.tiny{font-size:1.8px;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.sec{font-size:3.0px;font-weight:bold;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+</style></defs>
+<text class="sec" x="6" y="9">Nightcall S7 — питание, вариант 2: bq25185 (5 В boost на плате)</text>
+<text class="tiny" x="6" y="13.5">Масштаб 1:1, мм. Точка — узел; пересечение без точки не соединяет.</text>
+<path class="wire" d="M14.0,20.0 L283.0,20.0"/>
+<g transform="translate(150,20) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+<text class="net" x="14" y="17.6">GND</text>
+<rect class="block" x="14" y="40" width="50" height="56"/>
+<text class="mod" x="16.6" y="45.6">J1 USB-C</text>
+<text class="tiny" x="16.6" y="48">5.1 кОм на CC</text>
+<text class="pin" x="22" y="47" text-anchor="middle">GND</text>
+<text class="pin" x="40" y="47" text-anchor="middle">CC2</text>
+<text class="pin" x="50" y="47" text-anchor="middle">CC1</text>
+<text class="pin" x="60" y="59" text-anchor="end">VBUS</text>
+<path class="wire" d="M22.0,40.0 L22.0,20.0"/>
+<path class="wire" d="M40.0,20.0 L40.0,24.0"/>
+<path class="wire" d="M40.0,36.0 L40.0,40.0"/>
+<rect class="body" x="38.2" y="24.0" width="3.6" height="12"/>
+<text class="val" x="35.7" y="33.85" text-anchor="middle" transform="rotate(-90 35.7,33.85)">R1 5.1к</text>
+<path class="wire" d="M50.0,20.0 L50.0,24.0"/>
+<path class="wire" d="M50.0,36.0 L50.0,40.0"/>
+<rect class="body" x="48.2" y="24.0" width="3.6" height="12"/>
+<text class="val" x="45.7" y="33.85" text-anchor="middle" transform="rotate(-90 45.7,33.85)">R2 5.1к</text>
+<path class="wire" d="M64.0,60.0 L110.0,60.0"/>
+<path class="wire" d="M74.0,60.0 L74.0,54.0"/>
+<g transform="translate(74,48) rotate(90)"><path class="wire" d="M-6,0H-3M3,0H6"/><path class="body" d="M-3,-3L-3,3L-0.6,0Z"/><path class="body" d="M3,-3L3,3L0.6,0Z"/><path class="body" d="M-0.6,-3V3M-0.6,-3H-1.8M-0.6,3H0.6"/></g>
+<text class="val" x="82" y="49">D1 SMAJ5.0A</text>
+<path class="wire" d="M74.0,42.0 L74.0,20.0"/>
+<path class="wire" d="M84.0,60.0 L84.0,54.0"/>
+<path class="wire" d="M84.0,54.0 L84.0,47.8"/>
+<path class="wire" d="M84.0,50.2 L84.0,44.0"/>
+<path class="body" d="M80.6,47.8H87.4M80.6,50.2H87.4"/>
+<text class="val" x="87.4" y="53.0" text-anchor="middle" transform="rotate(-90 87.4,53.0)">C1 4.7мк</text>
+<path class="wire" d="M84.0,44.0 L84.0,20.0"/>
+<rect class="block" x="110" y="40" width="80" height="90"/>
+<text class="mod" x="112.6" y="45.6">U1 bq25185</text>
+<text class="tiny" x="112.6" y="49.6">SYS 4.5 В ±2 %, до 3.125 А</text>
+<text class="tiny" x="112.6" y="52.800000000000004">заряд 1 А, boost 5 В на плате</text>
+<text class="tiny" x="112.6" y="56.0">safety timer 6 ч, неотключаемый</text>
+<text class="pin" x="113" y="59">IN</text>
+<text class="pin" x="113" y="109">BAT</text>
+<text class="pin" x="150" y="127" text-anchor="middle">GND</text>
+<text class="pin" x="187" y="65" text-anchor="end">SYS</text>
+<text class="pin" x="187" y="85" text-anchor="end">5V</text>
+<path class="wire" d="M150.0,130.0 L150.0,20.0"/>
+<g transform="translate(196,66)"><path class="body" d="M-1.3,-1.3L1.3,1.3M1.3,-1.3L-1.3,1.3"/></g>
+<text class="tiny" x="199" y="64">SYS не используется: 5 В уже с модуля</text>
+<path class="wire" d="M190.0,86.0 L198.0,86.0"/>
+<path class="thin" d="M198.0,86.0 L204.0,86.0"/>
+<text class="net" x="205" y="87">5V → DevKit</text>
+<rect class="block" x="14" y="140" width="76" height="56"/>
+<text class="mod" x="16.6" y="145.6">GB1 18650 + BMS 4.28 В</text>
+<text class="pin" x="86" y="155" text-anchor="end">P+</text>
+<text class="pin" x="86" y="179" text-anchor="end">P-</text>
+<path class="wire" d="M90.0,156.0 L100.0,156.0"/>
+<path class="wire" d="M100.0,156.0 L100.0,110.0"/>
+<path class="wire" d="M100.0,110.0 L110.0,110.0"/>
+<path class="wire" d="M90.0,180.0 L96.0,180.0"/>
+<path class="wire" d="M96.0,180.0 L96.0,184.0"/>
+<g transform="translate(96,184) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+<path class="wire" d="M90.0,60.0 L90.0,64.0"/>
+<path class="wire" d="M90.0,64.0 L90.0,70.0"/>
+<path class="wire" d="M90.0,82.0 L90.0,88.0"/>
+<rect class="body" x="88.2" y="70.0" width="3.6" height="12"/>
+<text class="val" x="85.7" y="79.85" text-anchor="middle" transform="rotate(-90 85.7,79.85)">R3 100к</text>
+<path class="wire" d="M90.0,94.0 L90.0,100.0"/>
+<path class="wire" d="M90.0,112.0 L90.0,118.0"/>
+<rect class="body" x="88.2" y="100.0" width="3.6" height="12"/>
+<text class="val" x="85.7" y="109.85" text-anchor="middle" transform="rotate(-90 85.7,109.85)">R4 100к</text>
+<g transform="translate(90,118) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+<path class="wire" d="M90.0,94.0 L96.0,94.0"/>
+<path class="thin" d="M96.0,94.0 L102.0,94.0"/>
+<text class="net" x="103" y="95">GPIO32</text>
+<path class="wire" d="M100.0,118.0 L106.0,118.0"/>
+<path class="wire" d="M106.0,118.0 L106.0,124.0"/>
+<path class="wire" d="M106.0,136.0 L106.0,142.0"/>
+<rect class="body" x="104.2" y="124.0" width="3.6" height="12"/>
+<text class="val" x="101.7" y="133.85" text-anchor="middle" transform="rotate(-90 101.7,133.85)">R5 100к</text>
+<path class="wire" d="M106.0,148.0 L106.0,154.0"/>
+<path class="wire" d="M106.0,166.0 L106.0,172.0"/>
+<rect class="body" x="104.2" y="154.0" width="3.6" height="12"/>
+<text class="val" x="101.7" y="163.85" text-anchor="middle" transform="rotate(-90 101.7,163.85)">R6 100к</text>
+<g transform="translate(106,172) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+<path class="wire" d="M116.0,148.0 L116.0,158.8"/>
+<path class="wire" d="M116.0,161.2 L116.0,172.0"/>
+<path class="body" d="M112.6,158.8H119.4M112.6,161.2H119.4"/>
+<text class="val" x="119.4" y="164.0" text-anchor="middle" transform="rotate(-90 119.4,164.0)">C3 100н</text>
+<path class="wire" d="M106.0,148.0 L116.0,148.0"/>
+<path class="wire" d="M116.0,172.0 L106.0,172.0"/>
+<path class="wire" d="M106.0,148.0 L122.0,148.0"/>
+<path class="thin" d="M122.0,148.0 L128.0,148.0"/>
+<text class="net" x="129" y="149">GPIO34</text>
+<text class="sec" x="14" y="202">ПРИМЕЧАНИЯ</text>
+<text class="tiny" x="14" y="207">1. SYS 4.5 В не используется: 5 В даёт boost на модуле; MT3608 не нужен.</text>
+<text class="tiny" x="14" y="210.5">2. STAT только светодиодом → «идёт заряд» по тренду напряжения на GPIO34.</text>
+<text class="tiny" x="120" y="207">3. Делители R3/R4 (VBUS) и R5/R6 (BAT) — по 100 кОм; C3 100 нФ на BAT.</text>
+<text class="tiny" x="120" y="210.5">4. Модуль — блок с выводами; клон проверять на плате.</text>
+<circle cx="74.0" cy="60.0" r="0.8" fill="#000"/>
+<circle cx="84.0" cy="60.0" r="0.8" fill="#000"/>
+<circle cx="100.0" cy="118.0" r="0.8" fill="#000"/>
+<circle cx="90.0" cy="60.0" r="0.8" fill="#000"/>
+<circle cx="90.0" cy="94.0" r="0.8" fill="#000"/>
+<circle cx="106.0" cy="148.0" r="0.8" fill="#000"/>
+</svg>
