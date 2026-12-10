@@ -31,6 +31,7 @@ S0–S6 закрыты и проверены на железе. S7 (питани
 - устройство: `server/.venv/bin/python -m pytest tests/device -q` (290 + 1 skipped)
 - приложение: `cd app && ./gradlew testDebugUnitTest` (85)
 - схема: `uv run --with jsonschema python plan/schema/validate_examples.py` (14/14)
+- ссылки в документации: `python3 tools/check_doc_links.py`
 
 ## Правила работы
 
