@@ -40,7 +40,7 @@
 <path class="wire" d="M70.0,74.0 L110.0,74.0"/>
 <path class="wire" d="M78.0,74.0 L78.0,68.0"/>
 <g transform="translate(78,62) rotate(90)"><path class="wire" d="M-6,0H-3M3,0H6"/><path class="body" d="M-3,-3L-3,3L-0.6,0Z"/><path class="body" d="M3,-3L3,3L0.6,0Z"/><path class="body" d="M-0.6,-3V3M-0.6,-3H-1.8M-0.6,3H0.6"/></g>
-<text class="val" x="86" y="63">D1 SMAJ5.0A</text>
+<text class="val" x="84" y="63">D1 SMAJ5.0A</text>
 <path class="wire" d="M78.0,56.0 L78.0,24.0"/>
 <rect class="block" x="100" y="120" width="90" height="75"/>
 <text class="mod" x="102.6" y="125.6">U1 TP4056</text>
@@ -83,7 +83,7 @@
 <path class="wire" d="M84.0,74.0 L90.0,74.0"/>
 <path class="wire" d="M90.0,74.0 L90.0,82.0"/>
 <g transform="translate(90,88) rotate(90)"><path class="wire" d="M-6,0H-3M3,0H6"/><path class="body" d="M-3,-3L-3,3L3,0Z"/><path class="body" d="M3,-3V3M3,-3H1M3,3H5"/></g>
-<text class="val" x="98" y="89">D2 SS34</text>
+<text class="val" x="96" y="89">D2 SS34</text>
 <path class="wire" d="M90.0,94.0 L90.0,100.0"/>
 <path class="wire" d="M90.0,100.0 L370.0,100.0"/>
 <rect class="block" x="200" y="120" width="60" height="50"/>
@@ -112,12 +112,12 @@
 <path class="wire" d="M300.0,100.0 L300.0,78.8"/>
 <path class="wire" d="M300.0,81.2 L300.0,60.0"/>
 <path class="body" d="M296.6,78.8H303.4M296.6,81.2H303.4"/>
-<text class="val" x="303.4" y="84.0" text-anchor="middle" transform="rotate(-90 303.4,84.0)">C1 470мк</text>
+<text class="val" x="304.9" y="84.0" text-anchor="middle" transform="rotate(-90 304.9,84.0)">C1 470мк</text>
 <path class="wire" d="M300.0,60.0 L300.0,24.0"/>
 <path class="wire" d="M344.0,100.0 L344.0,83.8"/>
 <path class="wire" d="M344.0,86.2 L344.0,70.0"/>
 <path class="body" d="M340.6,83.8H347.4M340.6,86.2H347.4"/>
-<text class="val" x="347.4" y="89.0" text-anchor="middle" transform="rotate(-90 347.4,89.0)">C2 10мк</text>
+<text class="val" x="348.9" y="89.0" text-anchor="middle" transform="rotate(-90 348.9,89.0)">C2 10мк</text>
 <path class="wire" d="M344.0,70.0 L344.0,24.0"/>
 <path class="wire" d="M370.0,100.0 L396.0,100.0"/>
 <path class="thin" d="M396.0,100.0 L402.0,100.0"/>
@@ -154,7 +154,7 @@
 <path class="wire" d="M112.0,186.0 L112.0,194.3"/>
 <path class="wire" d="M112.0,196.7 L112.0,205.0"/>
 <path class="body" d="M108.6,194.3H115.4M108.6,196.7H115.4"/>
-<text class="val" x="115.4" y="199.5" text-anchor="middle" transform="rotate(-90 115.4,199.5)">C3 100н</text>
+<text class="val" x="116.9" y="199.5" text-anchor="middle" transform="rotate(-90 116.9,199.5)">C3 100н</text>
 <path class="wire" d="M112.0,205.0 L120.0,205.0"/>
 <text class="sec" x="14" y="288">ПРИМЕЧАНИЯ</text>
 <text class="tiny" x="14" y="293">1. Ключ обязателен: у MT3608 нет EN, без ключа буст питает нагрузку при воткнутом кабеле.</text>
