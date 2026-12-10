@@ -71,9 +71,9 @@
 <text class="mod" x="16.6" y="145.6">GB1 18650 + BMS 4.28 В</text>
 <text class="pin" x="86" y="155" text-anchor="end">P+</text>
 <text class="pin" x="86" y="179" text-anchor="end">P-</text>
-<path class="wire" d="M90.0,156.0 L92.0,156.0"/>
-<path class="wire" d="M92.0,156.0 L92.0,110.0"/>
-<path class="wire" d="M92.0,110.0 L110.0,110.0"/>
+<path class="wire" d="M90.0,156.0 L94.0,156.0"/>
+<path class="wire" d="M94.0,156.0 L94.0,110.0"/>
+<path class="wire" d="M94.0,110.0 L110.0,110.0"/>
 <path class="wire" d="M90.0,180.0 L96.0,180.0"/>
 <path class="wire" d="M96.0,180.0 L96.0,184.0"/>
 <g transform="translate(96,184) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
@@ -90,25 +90,31 @@
 <path class="wire" d="M92.0,94.0 L86.0,94.0"/>
 <path class="thin" d="M86.0,94.0 L80.0,94.0"/>
 <text class="net" x="79" y="95" text-anchor="end">GPIO32</text>
-<path class="wire" d="M92.0,118.0 L100.0,118.0"/>
-<path class="wire" d="M100.0,118.0 L100.0,124.0"/>
-<path class="wire" d="M100.0,136.0 L100.0,142.0"/>
-<rect class="body" x="98.2" y="124.0" width="3.6" height="12"/>
-<text class="val" x="95.7" y="133.85" text-anchor="middle" transform="rotate(-90 95.7,133.85)">R5 100к</text>
-<path class="wire" d="M100.0,148.0 L100.0,154.0"/>
-<path class="wire" d="M100.0,166.0 L100.0,172.0"/>
-<rect class="body" x="98.2" y="154.0" width="3.6" height="12"/>
-<text class="val" x="95.7" y="163.85" text-anchor="middle" transform="rotate(-90 95.7,163.85)">R6 100к</text>
-<g transform="translate(100,172) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
-<path class="wire" d="M104.0,148.0 L104.0,158.8"/>
-<path class="wire" d="M104.0,161.2 L104.0,172.0"/>
-<path class="body" d="M100.6,158.8H107.4M100.6,161.2H107.4"/>
-<text class="val" x="108.9" y="164.0" text-anchor="middle" transform="rotate(-90 108.9,164.0)">C3 100н</text>
-<path class="wire" d="M100.0,148.0 L104.0,148.0"/>
-<path class="wire" d="M104.0,172.0 L100.0,172.0"/>
-<path class="wire" d="M100.0,148.0 L116.0,148.0"/>
-<path class="thin" d="M116.0,148.0 L122.0,148.0"/>
-<text class="net" x="123" y="149">34</text>
+<path class="wire" d="M104.0,110.0 L104.0,104.0"/>
+<path class="thin" d="M104.0,104.0 L104.0,98.0"/>
+<text class="net" x="104" y="97" text-anchor="middle">BAT</text>
+<path class="thin" d="M210.0,134.0 L210.0,128.0"/>
+<text class="net" x="210" y="127" text-anchor="middle">BAT</text>
+<path class="wire" d="M210.0,134.0 L210.0,138.0"/>
+<path class="wire" d="M210.0,138.0 L210.0,144.0"/>
+<path class="wire" d="M210.0,156.0 L210.0,162.0"/>
+<rect class="body" x="208.2" y="144.0" width="3.6" height="12"/>
+<text class="val" x="205.7" y="153.85" text-anchor="middle" transform="rotate(-90 205.7,153.85)">R5 100к</text>
+<path class="wire" d="M210.0,162.0 L210.0,168.0"/>
+<path class="wire" d="M210.0,168.0 L210.0,174.0"/>
+<path class="wire" d="M210.0,186.0 L210.0,192.0"/>
+<rect class="body" x="208.2" y="174.0" width="3.6" height="12"/>
+<text class="val" x="205.7" y="183.85" text-anchor="middle" transform="rotate(-90 205.7,183.85)">R6 100к</text>
+<g transform="translate(210,192) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+<path class="wire" d="M220.0,168.0 L220.0,178.8"/>
+<path class="wire" d="M220.0,181.2 L220.0,192.0"/>
+<path class="body" d="M216.6,178.8H223.4M216.6,181.2H223.4"/>
+<text class="val" x="224.9" y="184.0" text-anchor="middle" transform="rotate(-90 224.9,184.0)">C3 100н</text>
+<path class="wire" d="M210.0,168.0 L220.0,168.0"/>
+<path class="wire" d="M220.0,192.0 L210.0,192.0"/>
+<path class="wire" d="M210.0,168.0 L226.0,168.0"/>
+<path class="thin" d="M226.0,168.0 L232.0,168.0"/>
+<text class="net" x="233" y="169">34</text>
 <text class="sec" x="130" y="160">ПРИМЕЧАНИЯ</text>
 <text class="tiny" x="130" y="166">1. SYS 4.5 В не используется: 5 В даёт boost на модуле; MT3608 не нужен.</text>
 <text class="tiny" x="130" y="170.5">2. STAT только светодиодом → «идёт заряд» по тренду напряжения на GPIO34.</text>
@@ -118,8 +124,8 @@
 <text class="tiny" x="130" y="188.5">6. Пунктира на листе нет: STAT здесь не разведён, это опция.</text>
 <circle cx="72.0" cy="60.0" r="0.8" fill="#000"/>
 <circle cx="88.0" cy="60.0" r="0.8" fill="#000"/>
-<circle cx="92.0" cy="118.0" r="0.8" fill="#000"/>
 <circle cx="92.0" cy="60.0" r="0.8" fill="#000"/>
 <circle cx="92.0" cy="94.0" r="0.8" fill="#000"/>
-<circle cx="100.0" cy="148.0" r="0.8" fill="#000"/>
+<circle cx="104.0" cy="110.0" r="0.8" fill="#000"/>
+<circle cx="210.0" cy="168.0" r="0.8" fill="#000"/>
 </svg>
