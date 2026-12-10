@@ -35,11 +35,10 @@ DEFAULT_W, DEFAULT_H = 297.0, 210.0
 
 
 class Sheet:
-    def __init__(self, width: float = DEFAULT_W, height: float = DEFAULT_H, style: str = "iec",
-                 lang: str = "en"):
+    def __init__(self, width: float = DEFAULT_W, height: float = DEFAULT_H, style: str = "iec"):
         if style not in ("iec", "ansi"):
             raise ValueError("style must be 'iec' or 'ansi'")
-        self.w, self.h, self.style, self.lang = width, height, style, lang
+        self.w, self.h, self.style = width, height, style
         self._out: list[str] = []
         self._pins: list[tuple[str, float, float]] = []
         self._wires: list[list[tuple[float, float]]] = []
@@ -48,6 +47,8 @@ class Sheet:
         self._dots: list[tuple[float, float]] = []
         self._labels: list[tuple[str, float, float]] = []
         self._flag_ends: set[tuple[float, float]] = set()
+        self._own: set[tuple[tuple[float, float], tuple[float, float]]] = set()
+        self._texts: list[tuple[float, float, float, str]] = []
 
     # ---------------------------------------------------------------- primitives
     def wire(self, *pts, cls: str = "wire"):
@@ -69,7 +70,14 @@ class Sheet:
     def junction(self, x: float, y: float):
         self._dots.append((float(x), float(y)))
 
+    def _lead(self, a, b):
+        self._own.add(((round(a[0], 2), round(a[1], 2)), (round(b[0], 2), round(b[1], 2))))
+
     def text(self, x: float, y: float, s: str, cls: str = "pin", anchor: str = "start", rot: float | None = None):
+        size = {"pin": 1.9, "val": 1.9, "net": 2.2, "mod": 2.6, "tiny": 1.8, "sec": 3.0}.get(cls, 2.0)
+        w = 0.55 * size * len(s)
+        x0 = x - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
+        self._texts.append((x0, y - size, w, s))
         a = ' text-anchor="%s"' % anchor if anchor != "start" else ""
         r = ' transform="rotate(%s %s,%s)"' % (rot, x, y) if rot is not None else ""
         self._out.append('<text class="%s" x="%s" y="%s"%s%s>%s</text>' % (cls, x, y, a, r, s))
@@ -96,6 +104,7 @@ class Sheet:
             b1, b2 = c - 6, c + 6
             self.wire((x1, y1), (x1, b1), cls=cls)
             self.wire((x1, b2), (x1, y2), cls=cls)
+            self._lead((x1, y1), (x1, b1)); self._lead((x1, b2), (x1, y2))
             if self.style == "iec":
                 self._out.append('<rect class="%s" x="%s" y="%s" width="3.6" height="12"/>'
                                  % ("bodyd" if dashed else "body", x1 - 1.8, b1))
@@ -109,6 +118,7 @@ class Sheet:
             b1, b2 = c - 6, c + 6
             self.wire((x1, y1), (b1, y1), cls=cls)
             self.wire((b2, y1), (x2, y1), cls=cls)
+            self._lead((x1, y1), (b1, y1)); self._lead((b2, y1), (x2, y1))
             if self.style == "iec":
                 self._out.append('<rect class="%s" x="%s" y="%s" width="12" height="3.6"/>'
                                  % ("bodyd" if dashed else "body", b1, y1 - 1.8))
@@ -131,6 +141,7 @@ class Sheet:
             c = (y1 + y2) / 2
             self.wire((x1, y1), (x1, c - 1.2))
             self.wire((x1, c + 1.2), (x1, y2))
+            self._lead((x1, y1), (x1, c - 1.2)); self._lead((x1, c + 1.2), (x1, y2))
             self._out.append('<path class="body" d="M%s,%sH%sM%s,%sH%s"/>'
                              % (x1 - 3.4, c - 1.2, x1 + 3.4, x1 - 3.4, c + 1.2, x1 + 3.4))
             if pol:
@@ -141,6 +152,7 @@ class Sheet:
             c = (x1 + x2) / 2
             self.wire((x1, y1), (c - 1.2, y1))
             self.wire((c + 1.2, y1), (x2, y1))
+            self._lead((x1, y1), (c - 1.2, y1)); self._lead((c + 1.2, y1), (x2, y1))
             self._out.append('<path class="body" d="M%s,%sV%sM%s,%sV%s"/>'
                              % (c - 1.2, y1 - 3.4, y1 + 3.4, c + 1.2, y1 - 3.4, y1 + 3.4))
             self._body(c - 2.4, y1 - 3.4, c + 2.4, y1 + 3.4, label or "cap")
@@ -165,11 +177,17 @@ class Sheet:
             body = tri + bar
         self._out.append('<g transform="translate(%s,%s) rotate(%s)"><path class="wire" d="M-6,0H-3M3,0H6"/>%s</g>'
                          % (x, y, rot, body))
-        self._links.append(((x, y - 6), (x, y + 6)))
+        if abs((rot % 180) - 90) < 1:
+            self._links.append(((x, y - 6), (x, y + 6)))
+            self._body(x - 3.4, y - 6, x + 3.4, y + 6, label or kind)
+            if label:
+                self.text(x + 6, y + 1, label, cls="val")
+            return (x, y - 6), (x, y + 6)
+        self._links.append(((x - 6, y), (x + 6, y)))
         self._body(x - 6, y - 3.4, x + 6, y + 3.4, label or kind)
         if label:
             self.text(x + 8, y + 1, label, cls="val")
-        return (x, y - 6), (x, y + 6)
+        return (x - 6, y), (x + 6, y)
 
     def ntc(self, x1, y1, x2, y2, label: str | None = None):
         self.res(x1, y1, x2, y2)
@@ -181,6 +199,85 @@ class Sheet:
                              % ((x1 + x2) / 2 - 8, y1 + 5.6, (x1 + x2) / 2 + 8, y1 - 5.6))
         if label:
             self.text(x1 - 2.8, (y1 + y2) / 2 + 5, label, cls="val", anchor="middle", rot=-90)
+        return (x1, y1), (x2, y2)
+
+    def battery(self, x1, y1, x2, y2, label: str | None = None):
+        c = (x1 + x2) / 2
+        if x1 == x2:
+            self.wire((x1, y1), (x1, c - 1.5)); self.wire((x1, c + 1.5), (x1, y2))
+            self._out.append('<path class="body" d="M%s,%sH%sM%s,%sH%s"/><path class="thin" d="M%s,%sH%sM%s,%sV%s"/>'
+                             % (x1 - 4, c - 1.5, x1 + 4, x1 - 2, c + 1.5, x1 + 2,
+                                x1 - 6, c - 4, x1 - 4, x1 - 5, c - 4.8, c - 3.2))
+            self._body(x1 - 4, c - 1.5, x1 + 4, c + 1.5, label or "battery")
+        else:
+            self.wire((x1, y1), (c - 1.5, y1)); self.wire((c + 1.5, y1), (x2, y1))
+            self._out.append('<path class="body" d="M%s,%sV%sM%s,%sV%s"/><path class="thin" d="M%s,%sV%sM%s,%sH%s"/>'
+                             % (c - 1.5, y1 - 4, y1 + 4, c + 1.5, y1 - 2, y1 + 2,
+                                c - 4, y1 - 6, y1 - 4, c - 4.8, y1 - 5, c - 3.2))
+            self._body(c - 1.5, y1 - 4, c + 1.5, y1 + 4, label or "battery")
+        self._links.append(((float(x1), float(y1)), (float(x2), float(y2))))
+        if label:
+            self.text((x1 + x2) / 2, y1 - 6 if y1 == y2 else y1 - 4, label, cls="val", anchor="middle")
+        return (x1, y1), (x2, y2)
+
+    def fuse(self, x1, y1, x2, y2, label: str | None = None):
+        c = (x1 + x2) / 2 if x1 != x2 else None
+        self.res(x1, y1, x2, y2, None)
+        if x1 == x2:
+            self._out.append('<path class="wire" d="M%s,%sV%s"/>' % (x1, (y1 + y2) / 2 - 6, (y1 + y2) / 2 + 6))
+        else:
+            self._out.append('<path class="wire" d="M%s,%sH%s"/>' % (c - 6, y1, c + 6))
+        if label:
+            self.text((x1 + x2) / 2, y1 - 3, label, cls="val", anchor="middle")
+        return (x1, y1), (x2, y2)
+
+    def switch(self, x1, y1, x2, y2, label: str | None = None):
+        """SPST contact: two dots and a lever; terminals at the ends of the span."""
+        if y1 == y2:
+            c = (x1 + x2) / 2
+            self.wire((x1, y1), (c - 2, y1)); self.wire((c + 2, y1), (x2, y1))
+            self._out.append('<circle cx="%s" cy="%s" r="0.55" fill="#000"/><circle cx="%s" cy="%s" r="0.55" fill="#000"/>'
+                             '<path class="body" d="M%s,%sL%s,%s"/>'
+                             % (c - 2, y1, c + 2, y1, c + 2, y1, c - 3.4, y1 - 4))
+        else:
+            c = (y1 + y2) / 2
+            self.wire((x1, y1), (x1, c - 2)); self.wire((x1, c + 2), (x1, y2))
+            self._out.append('<circle cx="%s" cy="%s" r="0.55" fill="#000"/><circle cx="%s" cy="%s" r="0.55" fill="#000"/>'
+                             '<path class="body" d="M%s,%sL%s,%s"/>'
+                             % (x1, c - 2, x1, c + 2, x1, c + 2, x1 - 4, c - 3.4))
+        self._links.append(((float(x1), float(y1)), (float(x2), float(y2))))
+        if label:
+            self.text((x1 + x2) / 2, y1 - 6 if y1 == y2 else y1 - 2, label, cls="val", anchor="middle")
+        return (x1, y1), (x2, y2)
+
+    def button(self, x1, y1, x2, y2, label: str | None = None):
+        self.switch(x1, y1, x2, y2, label)
+        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+        if y1 == y2:
+            self._out.append('<path class="body" d="M%s,%sV%sM%s,%sH%s"/>'
+                             % (cx, cy - 7, cy - 4.5, cx - 2, cy - 7, cx + 2))
+        else:
+            self._out.append('<path class="body" d="M%s,%sH%sM%s,%sV%s"/>'
+                             % (cx - 7, cy, cx - 4.5, cx - 7, cy - 2, cy + 2))
+        return (x1, y1), (x2, y2)
+
+    def inductor(self, x1, y1, x2, y2, label: str | None = None):
+        """Four arcs; draw horizontal or vertical by span."""
+        if y1 == y2:
+            c = (x1 + x2) / 2
+            self.wire((x1, y1), (c - 6, y1)); self.wire((c + 6, y1), (x2, y1))
+            r = 1.5
+            d = "".join("A%s,%s 0 0 1 %s,%s" % (r, r, c - 6 + (i + 1) * 3, y1) for i in range(4))
+            self._out.append('<path class="body" d="M%s,%s%s"/>' % (c - 6, y1, d))
+        else:
+            c = (y1 + y2) / 2
+            self.wire((x1, y1), (x1, c - 6)); self.wire((x1, c + 6), (x1, y2))
+            r = 1.5
+            d = "".join("A%s,%s 0 0 1 %s,%s" % (r, r, x1, c - 6 + (i + 1) * 3) for i in range(4))
+            self._out.append('<path class="body" d="M%s,%s%s"/>' % (x1, c - 6, d))
+        self._links.append(((float(x1), float(y1)), (float(x2), float(y2))))
+        if label:
+            self.text((x1 + x2) / 2, y1 - 3, label, cls="val", anchor="middle")
         return (x1, y1), (x2, y2)
 
     def gnd(self, x: float, y: float, rot: float = 0):
@@ -243,16 +340,73 @@ class Sheet:
                 if not touches(q, i):
                     dangling.append(q)
 
+        # any intersection with a body counts, not only a full crossing
         through = []
         for (bx1, by1, bx2, by2, name) in self._bodies:
             for w in self._wires:
                 for a, b in zip(w, w[1:]):
-                    ax, ay = a
-                    bx, by = b
-                    if ax == bx and bx1 < ax < bx2 and min(ay, by) < by1 and max(ay, by) > by2:
-                        through.append((name, ax, by1, by2))
-                    if ay == by and by1 < ay < by2 and min(ax, bx) < bx1 and max(ax, bx) > bx2:
-                        through.append((name, ay, bx1, bx2))
+                    key = ((round(a[0], 2), round(a[1], 2)), (round(b[0], 2), round(b[1], 2)))
+                    if key in self._own or key[::-1] in self._own:
+                        continue
+                    ax, ay, bx, by = a[0], a[1], b[0], b[1]
+                    x_lo, x_hi = sorted((ax, bx))
+                    y_lo, y_hi = sorted((ay, by))
+                    if ax == bx:
+                        if bx1 < ax < bx2 and y_lo < by2 and y_hi > by1:
+                            through.append((name, ax, round(y_lo, 1), round(y_hi, 1)))
+                    elif ay == by:
+                        if by1 < ay < by2 and x_lo < bx2 and x_hi > bx1:
+                            through.append((name, ay, round(x_lo, 1), round(x_hi, 1)))
+
+        # nets: union-find over wire vertices, component links and pins
+        parent = {}
+
+        def find(a):
+            parent.setdefault(a, a)
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        def union(a, b):
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[ra] = rb
+
+        for w in self._wires:
+            for p in w:
+                union((round(p[0], 2), round(p[1], 2)), (round(w[0][0], 2), round(w[0][1], 2)))
+        for a, b in self._links:
+            union((round(a[0], 2), round(a[1], 2)), (round(b[0], 2), round(b[1], 2)))
+        for _, x, y in self._pins:
+            union((round(x, 2), round(y, 2)), (round(x, 2), round(y, 2)))
+
+        groups: dict[tuple, set] = {}
+        for p in list(parent):
+            groups.setdefault(find(p), set()).add(p)
+
+        net_pins: dict[tuple, list[str]] = {}
+        for name, x, y in self._pins:
+            q = (round(x, 2), round(y, 2))
+            if q in parent:
+                net_pins.setdefault(find(q), []).append(name)
+        isolated = [sorted(v) for k, v in net_pins.items() if len(v) < 2 and v != ["GND"]]
+
+        # text collisions: estimate boxes, compare with bodies and each other
+        text_overlaps = []
+        for i, (x0, y0, w, s) in enumerate(self._texts):
+            for (bx1, by1, bx2, by2, name) in self._bodies:
+                hit = x0 < bx2 and x0 + w > bx1 and y0 < by2 and y0 + 2.2 > by1
+                if not hit:
+                    continue
+                inside = x0 >= bx1 and x0 + w <= bx2 and y0 >= by1 and y0 + 2.2 <= by2
+                if not inside:                      # pin names inside a block are fine
+                    text_overlaps.append((s, "body", name))
+                break
+            for j in range(i + 1, len(self._texts)):
+                x1, y1, w1, s1 = self._texts[j]
+                if x0 < x1 + w1 and x0 + w > x1 and y0 < y1 + 2.2 and y0 + 2.2 > y1:
+                    text_overlaps.append((s, "text", s1))
 
         seen = {}
         dup_labels = []
@@ -265,13 +419,13 @@ class Sheet:
         for w in self._wires:
             for p in w:
                 used.add((round(p[0], 2), round(p[1], 2)))
-        # note: only explicit pin() calls and ground symbols are tracked here;
-        # component terminals are not registered as pins.
         free_pins = [n for n, x, y in self._pins
                      if (round(x, 2), round(y, 2)) not in used and n != "GND"]
 
         return {"dangling": dangling, "through_body": through,
-                "duplicate_labels": dup_labels, "unconnected_pins": free_pins}
+                "duplicate_labels": dup_labels, "unconnected_pins": free_pins,
+                "nets": len([g for g in groups.values() if len(g) > 1]),
+                "isolated_nets": isolated, "text_overlaps": text_overlaps}
 
     def ok(self) -> bool:
         r = self.check()
