@@ -49,6 +49,7 @@ class Sheet:
         self._flag_ends: set[tuple[float, float]] = set()
         self._own: set[tuple[tuple[float, float], tuple[float, float]]] = set()
         self._texts: list[tuple[float, float, float, str]] = []
+        self._flags: list[int] = []
 
     # ---------------------------------------------------------------- primitives
     def wire(self, *pts, cls: str = "wire"):
@@ -76,8 +77,12 @@ class Sheet:
     def text(self, x: float, y: float, s: str, cls: str = "pin", anchor: str = "start", rot: float | None = None):
         size = {"pin": 1.9, "val": 1.9, "net": 2.2, "mod": 2.6, "tiny": 1.8, "sec": 3.0}.get(cls, 2.0)
         w = 0.55 * size * len(s)
-        x0 = x - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
-        self._texts.append((x0, y - size, w, s))
+        if rot is not None and abs(rot) % 180 > 45:
+            # rotated text: the string runs along y, its height is along x
+            self._texts.append((x - size / 2, y - w / 2, size, s))
+        else:
+            x0 = x - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
+            self._texts.append((x0, y - size, w, s))
         a = ' text-anchor="%s"' % anchor if anchor != "start" else ""
         r = ' transform="rotate(%s %s,%s)"' % (rot, x, y) if rot is not None else ""
         self._out.append('<text class="%s" x="%s" y="%s"%s%s>%s</text>' % (cls, x, y, a, r, s))
@@ -159,7 +164,7 @@ class Sheet:
         self._links.append(((float(x1), float(y1)), (float(x2), float(y2))))
         if label:
             if x1 == x2:
-                self.text(x1 + 3.4, (y1 + y2) / 2 + 4, label, cls="val", anchor="middle", rot=-90)
+                self.text(x1 + 4.9, (y1 + y2) / 2 + 4, label, cls="val", anchor="middle", rot=-90)
             else:
                 self.text((x1 + x2) / 2, y1 - 5, label, cls="val", anchor="middle")
         return (x1, y1), (x2, y2)
@@ -286,12 +291,14 @@ class Sheet:
         self._pins.append(("GND", x, y))
 
     def nc(self, x: float, y: float):
+        self._pins.append(("NC", float(x), float(y)))
         self._out.append('<g transform="translate(%s,%s)"><path class="body" d="M-1.3,-1.3L1.3,1.3M1.3,-1.3L-1.3,1.3"/></g>'
                          % (x, y))
 
     def net_flag(self, x: float, y: float, name: str, direction: str = "r"):
         """Address label: stub + text. Does not imply a connection by itself."""
         d = {"r": (6, 0), "l": (-6, 0), "u": (0, -6), "d": (0, 6)}[direction]
+        self._flags.append(len(self._wires))
         self.wire((x, y), (x + d[0], y + d[1]), cls="thin")
         self._flag_ends.add((round(x + d[0], 2), round(y + d[1], 2)))
         self._flag_ends.add((round(x, 2), round(y, 2)))
@@ -408,6 +415,37 @@ class Sheet:
                 if x0 < x1 + w1 and x0 + w > x1 and y0 < y1 + 2.2 and y0 + 2.2 > y1:
                     text_overlaps.append((s, "text", s1))
 
+        # junction must lie on a wire
+        junction_off = []
+        for (jx, jy) in self._dots:
+            on = False
+            for w in self._wires:
+                for a, b in zip(w, w[1:]):
+                    if a[0] == b[0] == jx and min(a[1], b[1]) <= jy <= max(a[1], b[1]):
+                        on = True
+                    if a[1] == b[1] == jy and min(a[0], b[0]) <= jx <= max(a[0], b[0]):
+                        on = True
+            if not on:
+                junction_off.append((jx, jy))
+
+        # a flag stub must not lie on top of a wire (it would look like the wire ends at the text)
+        flag_on_wire = []
+        for idx in self._flags:
+            stub = self._wires[idx]
+            (ax, ay), (bx, by) = stub[0], stub[-1]
+            for i, w in enumerate(self._wires):
+                if i == idx:
+                    continue
+                for a, b in zip(w, w[1:]):
+                    if ax == bx == a[0] == b[0]:
+                        ov = min(max(ay, by), max(a[1], b[1])) - max(min(ay, by), min(a[1], b[1]))
+                        if ov > 0.5:
+                            flag_on_wire.append((ax, ay))
+                    if ay == by == a[1] == b[1]:
+                        ov = min(max(ax, bx), max(a[0], b[0])) - max(min(ax, bx), min(a[0], b[0]))
+                        if ov > 0.5:
+                            flag_on_wire.append((ax, ay))
+
         seen = {}
         dup_labels = []
         for name, x, y in self._labels:
@@ -425,7 +463,8 @@ class Sheet:
         return {"dangling": dangling, "through_body": through,
                 "duplicate_labels": dup_labels, "unconnected_pins": free_pins,
                 "nets": len([g for g in groups.values() if len(g) > 1]),
-                "isolated_nets": isolated, "text_overlaps": text_overlaps}
+                "isolated_nets": isolated, "text_overlaps": text_overlaps,
+                "junction_off_wire": junction_off, "flag_on_wire": flag_on_wire}
 
     def ok(self) -> bool:
         r = self.check()

@@ -20,20 +20,21 @@ s.rail((14, GND), (283, GND)); s.gnd(150, GND); s.text(14, GND - 2.4, "GND", cls
 
 # ---- USB-C ----
 s.block(14, 40, 64, 96, "J1 USB-C")
-s.text(16.6, 48, "5.1 кОм на CC", cls="tiny")
+s.text(16.6, 58, "5.1 кОм на CC", cls="tiny")
 s.pin("J1.GND", 22, 40); s.pin("J1.CC2", 40, 40); s.pin("J1.CC1", 50, 40)
 s.pin("J1.VBUS", 64, 60)
 for x, n in ((22, "GND"), (40, "CC2"), (50, "CC1")):
-    s.text(x, 47, n, cls="pin", anchor="middle")
+    s.text(x, 53, n, cls="pin", anchor="middle")
 s.text(60, 59, "VBUS", cls="pin", anchor="end")
 s.wire((22, 40), (22, GND))
 s.res(40, GND, 40, 40, "R1 5.1к")
 s.res(50, GND, 50, 40, "R2 5.1к")
 
 s.wire((64, 60), (110, 60))
-s.junction(74, 60); s.wire((74, 60), (74, 54)); s.diode(74, 48, "tvs", rot=90, label="D1 SMAJ5.0A")
-s.wire((74, 42), (74, GND))
-s.junction(84, 60); s.wire((84, 60), (84, 54)); s.cap(84, 54, 84, 44, "C1 4.7мк"); s.wire((84, 44), (84, GND))
+s.junction(72, 60); s.wire((72, 60), (72, 54)); s.diode(72, 48, "tvs", rot=90)
+s.text(67.4, 48, "D1 SMAJ5.0A", cls="val", anchor="middle", rot=-90)
+s.wire((72, 42), (72, GND))
+s.junction(88, 60); s.wire((88, 60), (88, 54)); s.cap(88, 54, 88, 44, "C1 4.7мк"); s.wire((88, 44), (88, GND))
 
 # ---- bq25185 ----
 s.block(110, 40, 190, 130, "U1 bq25185", ["SYS 4.5 В ±2 %, до 3.125 А", "заряд 1 А, boost 5 В на плате", "safety timer 6 ч, неотключаемый"])
@@ -43,41 +44,48 @@ s.text(113, 59, "IN"); s.text(113, 109, "BAT")
 s.text(150, 127, "GND", cls="pin", anchor="middle")
 s.text(187, 65, "SYS", cls="pin", anchor="end"); s.text(187, 85, "5V", cls="pin", anchor="end")
 s.wire((150, 130), (150, 136)); s.gnd(150, 136)
-s.nc(196, 66); s.text(199, 64, "SYS не используется: 5 В уже с модуля", cls="tiny")
+s.wire((190, 66), (196, 66)); s.nc(196, 66)
+s.text(206, 70, "SYS (н/п):", cls="tiny", anchor="middle")
+s.text(206, 74, "5 В с boost", cls="tiny", anchor="middle")
 s.wire((190, 86), (198, 86)); s.net_flag(198, 86, "5V → DevKit", "r")
 
 # ---- АКБ ----
 s.block(14, 140, 90, 196, "GB1 18650 + BMS 4.28 В")
 s.pin("GB1.P", 90, 156); s.pin("GB1.N", 90, 180)
 s.text(86, 155, "P+", cls="pin", anchor="end"); s.text(86, 179, "P-", cls="pin", anchor="end")
-s.wire((90, 156), (100, 156)); s.wire((100, 156), (100, 110)); s.wire((100, 110), (110, 110))
+s.wire((90, 156), (96, 156)); s.wire((96, 156), (96, 110)); s.wire((96, 110), (110, 110))
 s.wire((90, 180), (96, 180)); s.wire((96, 180), (96, 184)); s.gnd(96, 184)
-s.junction(100, 118)
+s.junction(96, 118)
 
 # ---- делитель VBUS -> GPIO32 ----
-s.junction(90, 60)
-s.wire((90, 60), (90, 64)); s.res(90, 64, 90, 88, "R3 100к")
-s.junction(90, 94); s.res(90, 94, 90, 118, "R4 100к"); s.gnd(90, 118)
-s.wire((90, 94), (96, 94)); s.net_flag(96, 94, "GPIO32", "r")
+s.junction(98, 60)
+s.wire((98, 60), (98, 64)); s.res(98, 64, 98, 88, "R3 100к")
+s.junction(98, 94); s.res(98, 94, 98, 114, "R4 100к"); s.gnd(98, 114)
+s.wire((98, 94), (104, 94)); s.net_flag(104, 94, "32", "u")
 
 # ---- делитель BAT -> GPIO34 ----
-s.wire((100, 118), (106, 118)); s.res(106, 118, 106, 142, "R5 100к")
-s.junction(106, 148); s.res(106, 148, 106, 172, "R6 100к"); s.gnd(106, 172)
-s.cap(116, 148, 116, 172, "C3 100н")
-s.wire((106, 148), (116, 148)); s.wire((116, 172), (106, 172))
-s.wire((106, 148), (122, 148)); s.net_flag(122, 148, "GPIO34", "r")
+s.wire((96, 118), (100, 118)); s.res(100, 118, 100, 142, "R5 100к")
+s.junction(100, 148); s.res(100, 148, 100, 172, "R6 100к"); s.gnd(100, 172)
+s.cap(108, 148, 108, 172, "C3 100н")
+s.wire((100, 148), (108, 148)); s.wire((108, 172), (100, 172))
+s.wire((100, 148), (116, 148)); s.net_flag(116, 148, "34", "r")
 
 # ---- примечания ----
-s.text(14, 202, "ПРИМЕЧАНИЯ", cls="sec")
-s.text(14, 207, "1. SYS 4.5 В не используется: 5 В даёт boost на модуле; MT3608 не нужен.", cls="tiny")
-s.text(14, 210.5, "2. STAT только светодиодом → «идёт заряд» по тренду напряжения на GPIO34.", cls="tiny")
-s.text(120, 207, "3. Делители R3/R4 (VBUS) и R5/R6 (BAT) — по 100 кОм; C3 100 нФ на BAT.", cls="tiny")
-s.text(120, 210.5, "4. Модуль — блок с выводами; клон проверять на плате.", cls="tiny")
+s.text(130, 160, "ПРИМЕЧАНИЯ", cls="sec")
+s.text(130, 166, "1. SYS 4.5 В не используется: 5 В даёт boost на модуле; MT3608 не нужен.", cls="tiny")
+s.text(130, 170.5, "2. STAT только светодиодом → «идёт заряд» по тренду напряжения на GPIO34.", cls="tiny")
+s.text(130, 175, "3. Делители R3/R4 (VBUS) и R5/R6 (BAT) — по 100 кОм; C3 100 нФ.", cls="tiny")
+s.text(130, 179.5, "4. Метки 32/34 — GPIO32/GPIO34 (ADC1, VBUS и BAT).", cls="tiny")
+s.text(130, 184, "5. Модуль — блок с выводами; клон проверять на плате.", cls="tiny")
+s.text(130, 188.5, "6. Пунктира на листе нет: STAT здесь не разведён, это опция.", cls="tiny")
 
 r = s.check()
 blocking = [d for d in r["dangling"]]
 assert not blocking, ("dangling", blocking)
 assert not r["through_body"], r["through_body"]
+assert not r["text_overlaps"], r["text_overlaps"]
+assert not r["junction_off_wire"], r["junction_off_wire"]
+assert not r["flag_on_wire"], r["flag_on_wire"]
 out = pathlib.Path(__file__).resolve().parents[1] / "bq25185-wired.svg"
 s.save(str(out))
 print("wrote", out, "| unconnected:", r["unconnected_pins"])
