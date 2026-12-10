@@ -53,21 +53,21 @@ s.wire((190, 86), (198, 86)); s.net_flag(198, 86, "5V → DevKit", "r")
 s.block(14, 140, 90, 196, "GB1 18650 + BMS 4.28 В")
 s.pin("GB1.P", 90, 156); s.pin("GB1.N", 90, 180)
 s.text(86, 155, "P+", cls="pin", anchor="end"); s.text(86, 179, "P-", cls="pin", anchor="end")
-s.wire((90, 156), (96, 156)); s.wire((96, 156), (96, 110)); s.wire((96, 110), (110, 110))
+s.wire((90, 156), (92, 156)); s.wire((92, 156), (92, 110)); s.wire((92, 110), (110, 110))
 s.wire((90, 180), (96, 180)); s.wire((96, 180), (96, 184)); s.gnd(96, 184)
-s.junction(96, 118)
+s.junction(92, 118)
 
 # ---- делитель VBUS -> GPIO32 ----
-s.junction(98, 60)
-s.wire((98, 60), (98, 64)); s.res(98, 64, 98, 88, "R3 100к")
-s.junction(98, 94); s.res(98, 94, 98, 114, "R4 100к"); s.gnd(98, 114)
-s.wire((98, 94), (104, 94)); s.net_flag(104, 94, "32", "u")
+s.junction(92, 60)
+s.wire((92, 60), (92, 64)); s.res(92, 64, 92, 88, "R3 100к")
+s.junction(92, 94); s.res(92, 94, 92, 114, "R4 100к"); s.gnd(92, 114)
+s.wire((92, 94), (86, 94)); s.net_flag(86, 94, "GPIO32", "l")
 
 # ---- делитель BAT -> GPIO34 ----
-s.wire((96, 118), (100, 118)); s.res(100, 118, 100, 142, "R5 100к")
+s.wire((92, 118), (100, 118)); s.res(100, 118, 100, 142, "R5 100к")
 s.junction(100, 148); s.res(100, 148, 100, 172, "R6 100к"); s.gnd(100, 172)
-s.cap(108, 148, 108, 172, "C3 100н")
-s.wire((100, 148), (108, 148)); s.wire((108, 172), (100, 172))
+s.cap(104, 148, 104, 172, "C3 100н")
+s.wire((100, 148), (104, 148)); s.wire((104, 172), (100, 172))
 s.wire((100, 148), (116, 148)); s.net_flag(116, 148, "34", "r")
 
 # ---- примечания ----
@@ -86,6 +86,10 @@ assert not r["through_body"], r["through_body"]
 assert not r["text_overlaps"], r["text_overlaps"]
 assert not r["junction_off_wire"], r["junction_off_wire"]
 assert not r["flag_on_wire"], r["flag_on_wire"]
+assert not r["body_overlap"], r["body_overlap"]
+assert not r["text_in_block"], r["text_in_block"]
+assert not r["text_out_of_sheet"], r["text_out_of_sheet"]
+assert not r["text_on_wire"], r["text_on_wire"]
 out = pathlib.Path(__file__).resolve().parents[1] / "bq25185-wired.svg"
 s.save(str(out))
 print("wrote", out, "| unconnected:", r["unconnected_pins"])

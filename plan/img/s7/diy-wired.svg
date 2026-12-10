@@ -70,9 +70,9 @@
 <path class="wire" d="M196.0,106.0 L196.0,100.0"/>
 <path class="thin" d="M196.0,100.0 L196.0,94.0"/>
 <text class="net" x="196" y="93" text-anchor="middle">3V3</text>
-<path class="wire" d="M196.0,140.0 L204.0,140.0"/>
-<path class="thin" d="M204.0,140.0 L210.0,140.0"/>
-<text class="net" x="211" y="141">CHG 25</text>
+<path class="wire" d="M196.0,140.0 L196.0,146.0"/>
+<path class="thin" d="M196.0,146.0 L196.0,152.0"/>
+<text class="net" x="196" y="155" text-anchor="middle">CHG 25</text>
 <rect class="block" x="14" y="210" width="76" height="52"/>
 <text class="mod" x="16.6" y="215.6">GB1 18650 + BMS 4.28 В</text>
 <text class="pin" x="86" y="224" text-anchor="end">P+</text>
@@ -89,9 +89,9 @@
 <text class="pin" x="213" y="125">IN</text>
 <text class="pin" x="257" y="125" text-anchor="end">OUT</text>
 <text class="pin" x="235" y="156" text-anchor="middle">CTRL</text>
-<path class="wire" d="M94.0,225.0 L200.0,225.0"/>
-<path class="wire" d="M200.0,225.0 L200.0,120.0"/>
-<path class="wire" d="M200.0,120.0 L210.0,120.0"/>
+<path class="wire" d="M94.0,225.0 L204.0,225.0"/>
+<path class="wire" d="M204.0,225.0 L204.0,120.0"/>
+<path class="wire" d="M204.0,120.0 L210.0,120.0"/>
 <path class="wire" d="M235.0,160.0 L235.0,168.0"/>
 <path class="thin" d="M235.0,168.0 L235.0,174.0"/>
 <text class="net" x="235" y="177" text-anchor="middle">VBUS (закрыть)</text>
@@ -154,13 +154,13 @@
 <path class="wire" d="M110.0,230.0 L126.0,230.0"/>
 <path class="thin" d="M126.0,230.0 L132.0,230.0"/>
 <text class="net" x="133" y="231">34</text>
-<text class="sec" x="150" y="200">ПРИМЕЧАНИЯ</text>
-<text class="tiny" x="150" y="206.0">1. Ключ обязателен: у MT3608 нет EN, без него буст питает нагрузку при воткнутом кабеле.</text>
-<text class="tiny" x="150" y="210.6">2. Нет OVP: только 5.1 кОм на CC и TVS; 9/12 В не подавать.</text>
-<text class="tiny" x="150" y="215.2">3. Заряд 500 мА (Rprog 2.4 кОм); C1 470 мкФ на узле 5 В, C3 100 нФ на BAT.</text>
-<text class="tiny" x="150" y="219.8">4. Метки 32/34 — GPIO32 (VBUS до диода) и GPIO34 (BAT), CHG 25 — GPIO25.</text>
-<text class="tiny" x="150" y="224.4">5. GND — отдельными знаками у каждого узла: одна цепь, разведена звездой на макетке.</text>
-<text class="tiny" x="150" y="229.0">6. Модули показаны блоками; распайку клона проверять на плате.</text>
+<text class="sec" x="215" y="240">ПРИМЕЧАНИЯ</text>
+<text class="tiny" x="215" y="246.0">1. Ключ обязателен: у MT3608 нет EN, без него буст питает нагрузку при воткнутом кабеле.</text>
+<text class="tiny" x="215" y="250.8">2. Нет OVP: только 5.1 кОм на CC и TVS; 9/12 В не подавать.</text>
+<text class="tiny" x="215" y="255.6">3. Заряд 500 мА (Rprog 2.4 кОм); C1 470 мкФ на узле 5 В, C3 100 нФ на BAT.</text>
+<text class="tiny" x="215" y="260.4">4. Метки 32/34 — GPIO32 (VBUS до диода) и GPIO34 (BAT), CHG 25 — GPIO25.</text>
+<text class="tiny" x="215" y="265.2">5. GND — отдельными знаками у каждого узла: одна цепь, разведена звездой на макетке.</text>
+<text class="tiny" x="215" y="270.0">6. Модули показаны блоками; распайку клона проверять на плате.</text>
 <circle cx="74.0" cy="64.0" r="0.8" fill="#000"/>
 <circle cx="86.0" cy="64.0" r="0.8" fill="#000"/>
 <circle cx="110.0" cy="64.0" r="0.8" fill="#000"/>

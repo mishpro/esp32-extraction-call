@@ -49,7 +49,7 @@ s.wire((120, 180), (120, 184)); s.res(120, 184, 120, 208, "R3 2.4к"); s.gnd(120
 s.wire((190, 140), (196, 140)); s.junction(196, 140)
 s.wire((196, 140), (196, 130)); s.res(196, 130, 196, 106, "R4 10к")
 s.wire((196, 106), (196, 100)); s.net_flag(196, 100, "3V3", "u")
-s.wire((196, 140), (204, 140)); s.net_flag(204, 140, "CHG 25", "r")
+s.wire((196, 140), (196, 146)); s.net_flag(196, 146, "CHG 25", "d")
 
 # ---------------- АКБ ----------------
 s.block(14, 210, 90, 262, "GB1 18650 + BMS 4.28 В")
@@ -64,7 +64,7 @@ s.block(210, 110, 260, 160, "Q1/Q2 ключ", ["P-MOSFET + NPN, закрыт п�
 s.pin("Q.IN", 210, 120); s.pin("Q.OUT", 260, 120); s.pin("Q.CTRL", 235, 160)
 s.text(213, 125, "IN"); s.text(257, 125, "OUT", cls="pin", anchor="end")
 s.text(235, 156, "CTRL", cls="pin", anchor="middle")
-s.wire((94, 225), (200, 225)); s.wire((200, 225), (200, 120)); s.wire((200, 120), (210, 120))
+s.wire((94, 225), (204, 225)); s.wire((204, 225), (204, 120)); s.wire((204, 120), (210, 120))
 s.wire((235, 160), (235, 168)); s.net_flag(235, 168, "VBUS (закрыть)", "d")
 
 # ---------------- MT3608 ----------------
@@ -98,7 +98,7 @@ s.wire((110, 230), (120, 230)); s.wire((120, 254), (110, 254))
 s.wire((110, 230), (126, 230)); s.net_flag(126, 230, "34", "r")
 
 # ---------------- примечания ----------------
-s.text(150, 200, "ПРИМЕЧАНИЯ", cls="sec")
+s.text(215, 240, "ПРИМЕЧАНИЯ", cls="sec")
 for i, line in enumerate([
     "1. Ключ обязателен: у MT3608 нет EN, без него буст питает нагрузку при воткнутом кабеле.",
     "2. Нет OVP: только 5.1 кОм на CC и TVS; 9/12 В не подавать.",
@@ -107,10 +107,11 @@ for i, line in enumerate([
     "5. GND — отдельными знаками у каждого узла: одна цепь, разведена звездой на макетке.",
     "6. Модули показаны блоками; распайку клона проверять на плате.",
 ]):
-    s.text(150, 206 + i * 4.6, line, cls="tiny")
+    s.text(215, 246 + i * 4.8, line, cls="tiny")
 
 r = s.check()
-for key in ("dangling", "through_body", "text_overlaps", "junction_off_wire", "flag_on_wire"):
+for key in ("dangling", "through_body", "text_overlaps", "junction_off_wire", "flag_on_wire",
+            "body_overlap", "text_in_block", "text_out_of_sheet", "text_on_wire"):
     if r[key]:
         print(key, "->", r[key])
 out = pathlib.Path(__file__).resolve().parents[1] / "diy-wired.svg"

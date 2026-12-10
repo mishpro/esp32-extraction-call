@@ -49,6 +49,7 @@ class Sheet:
         self._flag_ends: set[tuple[float, float]] = set()
         self._own: set[tuple[tuple[float, float], tuple[float, float]]] = set()
         self._texts: list[tuple[float, float, float, str]] = []
+        self._text_cls: list[str] = []
         self._flags: list[int] = []
 
     # ---------------------------------------------------------------- primitives
@@ -74,18 +75,19 @@ class Sheet:
     def _lead(self, a, b):
         self._own.add(((round(a[0], 2), round(a[1], 2)), (round(b[0], 2), round(b[1], 2))))
 
-    def text(self, x: float, y: float, s: str, cls: str = "pin", anchor: str = "start", rot: float | None = None):
+    def text(self, x: float, y: float, s_: str, cls: str = "pin", anchor: str = "start", rot: float | None = None):
         size = {"pin": 1.9, "val": 1.9, "net": 2.2, "mod": 2.6, "tiny": 1.8, "sec": 3.0}.get(cls, 2.0)
-        w = 0.55 * size * len(s)
-        if rot is not None and abs(rot) % 180 > 45:
-            # rotated text: the string runs along y, its height is along x
-            self._texts.append((x - size / 2, y - w / 2, size, s))
-        else:
-            x0 = x - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
-            self._texts.append((x0, y - size, w, s))
+        w = 0.55 * size * len(s_)
         a = ' text-anchor="%s"' % anchor if anchor != "start" else ""
         r = ' transform="rotate(%s %s,%s)"' % (rot, x, y) if rot is not None else ""
-        self._out.append('<text class="%s" x="%s" y="%s"%s%s>%s</text>' % (cls, x, y, a, r, s))
+        self._out.append('<text class="%s" x="%s" y="%s"%s%s>%s</text>' % (cls, x, y, a, r, s_))
+        if rot is not None and abs(rot) % 180 > 45:
+            box = (x - size / 2, y - w / 2, size, s_)
+        else:
+            x0 = x - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
+            box = (x0, y - size, w, s_)
+        self._texts.append(box)
+        self._text_cls.append(cls)
 
     def block(self, x1, y1, x2, y2, title: str = "", sub=()):
         self._out.append('<rect class="block" x="%s" y="%s" width="%s" height="%s"/>'
@@ -446,6 +448,43 @@ class Sheet:
                         if ov > 0.5:
                             flag_on_wire.append((ax, ay))
 
+        # symbol bodies must not overlap module blocks
+        body_overlap = []
+        blocks = [(b[0], b[1], b[2], b[3]) for b in self._bodies if b[4] == "block"]
+        for (bx1, by1, bx2, by2, name) in self._bodies:
+            if name == "block":
+                continue
+            for (mx1, my1, mx2, my2) in blocks:
+                if bx1 < mx2 and bx2 > mx1 and by1 < my2 and by2 > my1:
+                    body_overlap.append((name, round(bx1, 1), round(by1, 1)))
+
+        # free text inside a block, or outside the sheet margins
+        text_in_block = []
+        text_out = []
+        for i, (x0, y0, w, s_) in enumerate(self._texts):
+            cls = self._text_cls[i]
+            if cls in ("net", "val"):
+                for (mx1, my1, mx2, my2) in blocks:
+                    if x0 < mx2 and x0 + w > mx1 and y0 < my2 and y0 + 2.2 > my1:
+                        text_in_block.append((s_, "block"))
+                        break
+            if x0 < 4 or y0 < 4 or x0 + w > self.w - 4 or y0 + 2.2 > self.h - 4:
+                text_out.append(s_)
+
+        # text sitting on a wire (notes must live in empty bands)
+        text_on_wire = []
+        for i, (x0, y0, w, s_) in enumerate(self._texts):
+            if self._text_cls[i] in ("pin",):
+                continue
+            for wl in self._wires:
+                for a, b in zip(wl, wl[1:]):
+                    if a[0] == b[0]:
+                        if x0 - 0.6 < a[0] < x0 + w + 0.6 and y0 - 0.6 < max(a[1], b[1]) and y0 + 2.8 > min(a[1], b[1]):
+                            text_on_wire.append((s_, round(a[0], 1)))
+                    elif a[1] == b[1]:
+                        if y0 - 0.6 < a[1] < y0 + 2.8 and x0 - 0.6 < max(a[0], b[0]) and x0 + w + 0.6 > min(a[0], b[0]):
+                            text_on_wire.append((s_, round(a[1], 1)))
+
         seen = {}
         dup_labels = []
         for name, x, y in self._labels:
@@ -464,7 +503,9 @@ class Sheet:
                 "duplicate_labels": dup_labels, "unconnected_pins": free_pins,
                 "nets": len([g for g in groups.values() if len(g) > 1]),
                 "isolated_nets": isolated, "text_overlaps": text_overlaps,
-                "junction_off_wire": junction_off, "flag_on_wire": flag_on_wire}
+                "junction_off_wire": junction_off, "flag_on_wire": flag_on_wire,
+                "body_overlap": body_overlap, "text_in_block": text_in_block,
+                "text_out_of_sheet": text_out, "text_on_wire": text_on_wire}
 
     def ok(self) -> bool:
         r = self.check()

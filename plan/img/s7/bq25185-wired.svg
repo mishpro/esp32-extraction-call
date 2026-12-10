@@ -71,26 +71,26 @@
 <text class="mod" x="16.6" y="145.6">GB1 18650 + BMS 4.28 В</text>
 <text class="pin" x="86" y="155" text-anchor="end">P+</text>
 <text class="pin" x="86" y="179" text-anchor="end">P-</text>
-<path class="wire" d="M90.0,156.0 L96.0,156.0"/>
-<path class="wire" d="M96.0,156.0 L96.0,110.0"/>
-<path class="wire" d="M96.0,110.0 L110.0,110.0"/>
+<path class="wire" d="M90.0,156.0 L92.0,156.0"/>
+<path class="wire" d="M92.0,156.0 L92.0,110.0"/>
+<path class="wire" d="M92.0,110.0 L110.0,110.0"/>
 <path class="wire" d="M90.0,180.0 L96.0,180.0"/>
 <path class="wire" d="M96.0,180.0 L96.0,184.0"/>
 <g transform="translate(96,184) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
-<path class="wire" d="M98.0,60.0 L98.0,64.0"/>
-<path class="wire" d="M98.0,64.0 L98.0,70.0"/>
-<path class="wire" d="M98.0,82.0 L98.0,88.0"/>
-<rect class="body" x="96.2" y="70.0" width="3.6" height="12"/>
-<text class="val" x="93.7" y="79.85" text-anchor="middle" transform="rotate(-90 93.7,79.85)">R3 100к</text>
-<path class="wire" d="M98.0,94.0 L98.0,98.0"/>
-<path class="wire" d="M98.0,110.0 L98.0,114.0"/>
-<rect class="body" x="96.2" y="98.0" width="3.6" height="12"/>
-<text class="val" x="93.7" y="107.85" text-anchor="middle" transform="rotate(-90 93.7,107.85)">R4 100к</text>
-<g transform="translate(98,114) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
-<path class="wire" d="M98.0,94.0 L104.0,94.0"/>
-<path class="thin" d="M104.0,94.0 L104.0,88.0"/>
-<text class="net" x="104" y="87" text-anchor="middle">32</text>
-<path class="wire" d="M96.0,118.0 L100.0,118.0"/>
+<path class="wire" d="M92.0,60.0 L92.0,64.0"/>
+<path class="wire" d="M92.0,64.0 L92.0,70.0"/>
+<path class="wire" d="M92.0,82.0 L92.0,88.0"/>
+<rect class="body" x="90.2" y="70.0" width="3.6" height="12"/>
+<text class="val" x="87.7" y="79.85" text-anchor="middle" transform="rotate(-90 87.7,79.85)">R3 100к</text>
+<path class="wire" d="M92.0,94.0 L92.0,98.0"/>
+<path class="wire" d="M92.0,110.0 L92.0,114.0"/>
+<rect class="body" x="90.2" y="98.0" width="3.6" height="12"/>
+<text class="val" x="87.7" y="107.85" text-anchor="middle" transform="rotate(-90 87.7,107.85)">R4 100к</text>
+<g transform="translate(92,114) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+<path class="wire" d="M92.0,94.0 L86.0,94.0"/>
+<path class="thin" d="M86.0,94.0 L80.0,94.0"/>
+<text class="net" x="79" y="95" text-anchor="end">GPIO32</text>
+<path class="wire" d="M92.0,118.0 L100.0,118.0"/>
 <path class="wire" d="M100.0,118.0 L100.0,124.0"/>
 <path class="wire" d="M100.0,136.0 L100.0,142.0"/>
 <rect class="body" x="98.2" y="124.0" width="3.6" height="12"/>
@@ -100,12 +100,12 @@
 <rect class="body" x="98.2" y="154.0" width="3.6" height="12"/>
 <text class="val" x="95.7" y="163.85" text-anchor="middle" transform="rotate(-90 95.7,163.85)">R6 100к</text>
 <g transform="translate(100,172) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
-<path class="wire" d="M108.0,148.0 L108.0,158.8"/>
-<path class="wire" d="M108.0,161.2 L108.0,172.0"/>
-<path class="body" d="M104.6,158.8H111.4M104.6,161.2H111.4"/>
-<text class="val" x="112.9" y="164.0" text-anchor="middle" transform="rotate(-90 112.9,164.0)">C3 100н</text>
-<path class="wire" d="M100.0,148.0 L108.0,148.0"/>
-<path class="wire" d="M108.0,172.0 L100.0,172.0"/>
+<path class="wire" d="M104.0,148.0 L104.0,158.8"/>
+<path class="wire" d="M104.0,161.2 L104.0,172.0"/>
+<path class="body" d="M100.6,158.8H107.4M100.6,161.2H107.4"/>
+<text class="val" x="108.9" y="164.0" text-anchor="middle" transform="rotate(-90 108.9,164.0)">C3 100н</text>
+<path class="wire" d="M100.0,148.0 L104.0,148.0"/>
+<path class="wire" d="M104.0,172.0 L100.0,172.0"/>
 <path class="wire" d="M100.0,148.0 L116.0,148.0"/>
 <path class="thin" d="M116.0,148.0 L122.0,148.0"/>
 <text class="net" x="123" y="149">34</text>
@@ -118,8 +118,8 @@
 <text class="tiny" x="130" y="188.5">6. Пунктира на листе нет: STAT здесь не разведён, это опция.</text>
 <circle cx="72.0" cy="60.0" r="0.8" fill="#000"/>
 <circle cx="88.0" cy="60.0" r="0.8" fill="#000"/>
-<circle cx="96.0" cy="118.0" r="0.8" fill="#000"/>
-<circle cx="98.0" cy="60.0" r="0.8" fill="#000"/>
-<circle cx="98.0" cy="94.0" r="0.8" fill="#000"/>
+<circle cx="92.0" cy="118.0" r="0.8" fill="#000"/>
+<circle cx="92.0" cy="60.0" r="0.8" fill="#000"/>
+<circle cx="92.0" cy="94.0" r="0.8" fill="#000"/>
 <circle cx="100.0" cy="148.0" r="0.8" fill="#000"/>
 </svg>
