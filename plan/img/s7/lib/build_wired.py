@@ -57,14 +57,14 @@ def res_v(x, ytop, ybot, label=None, dashed=False):
         text(x - 2.8, c + 5, label, cls="t val", anchor="middle", rot=-90)
 
 
-def cap_v(x, ytop, ybot, label=None):
+def cap_v(x, ytop, ybot, label=None, label_dx=3.4, label_dy=4):
     c = (ytop + ybot) / 2
     wire((x, ytop), (x, c - 1.2)); wire((x, c + 1.2), (x, ybot))
     links.append(((x, ytop), (x, ybot)))
     out.append('<path class="body" d="M%s,%sH%sM%s,%sH%s"/>' % (x - 3.4, c - 1.2, x + 3.4, x - 3.4, c + 1.2, x + 3.4))
     bodies.append((x - 3.4, c - 2.4, x + 3.4, c + 2.4))
     if label:
-        text(x + 3.4, c + 4, label, cls="t val", anchor="middle", rot=-90)
+        text(x + label_dx, c + label_dy, label, cls="t val", anchor="middle", rot=-90)
 
 
 def ntc_v(x, ytop, ybot, label=None):
@@ -106,7 +106,7 @@ def build():
     wire((24, P3), (556, P3))
     text(24, P3 - 2, "3V3", cls="t net")
     wire((24, GND_B), (560, GND_B)); gnd(300, GND_B)
-    wire((556, P3), (556, GND_B))
+    wire((556, GND_T), (556, GND_B)); dot(556, GND_T); dot(556, GND_B)
 
     # ---- J1 ----
     block(24, 68, 84, 120, "J1")
@@ -140,8 +140,9 @@ def build():
         pin("U1." + n, x, 68)
         plabel(x, 76, lab, "middle")
     wire((144, 68), (144, GND_T))
-    for x, lab in ((156, "1к"), (168, "0"), (180, "0"), (192, "10к"), (204, "0")):
-        res_v(x, GND_T, 68, "R" + str(6 + (x - 156) // 12) + " " + lab)
+    for x, lab in ((156, "1к"), (180, "0"), (192, "10к"), (204, "0")):
+        res_v(x, GND_T, 68, "R" + str(7 + (x - 156) // 12) + " " + lab)
+    res_v(168, P3, 68, "R8 0")
     ntc_v(216, GND_T, 68, "NTC 10к")
     wire((228, 68), (228, P3))
     res_v(240, P3, 68, "R12 10к", dashed=True); res_v(252, P3, 68, "R13 10к", dashed=True)
@@ -189,8 +190,8 @@ def build():
     # ---- DevKit ----
     block(474, 68, 548, 330, "ESP32")
     text(477, 78, "DevKit V1", cls="t tiny")
-    plabel(490, 76, "5V", "middle"); plabel(512, 76, "3V3", "middle"); plabel(534, 76, "GND", "middle")
-    pin("U3.5V", 490, 68); pin("U3.3V3", 512, 68); pin("U3.GND", 534, 68)
+    plabel(512, 76, "3V3", "middle"); plabel(534, 76, "GND", "middle")
+    pin("U3.3V3", 512, 68); pin("U3.GND", 534, 68)
     wire((512, 68), (512, P3)); wire((534, 68), (534, GND_T))
     for n, y in (("GPIO25", 110), ("GPIO26", 120), ("SDA", 140), ("SCL", 150),
                  ("GPIO4", 230), ("GPIO14", 250), ("GPIO27", 270),
@@ -220,8 +221,8 @@ def build():
         "1. Земля — две шины (сверху и снизу), соединены проводом справа; это одна цепь GND.",
         "2. 3V3 — от пина DevKit (AMS1117); 5V — от MT3608 напрямую в пин 5V DevKit.",
         "3. Пунктир — опция: STAT1*/STAT2*, R12/R13 и провода на GPIO25/26 ставятся вместе и только при наличии пятаков.",
-        "4. R6 1 кОм → 1 А заряда; R10 10 кОм → 100 мА; R7/R8/R11 = 0 Ом — перемычка (можно проводом).",
-        "5. Делители: R3/R4 (VBUS→GPIO32) и R5/R6 (BAT→GPIO34), 100 кОм; 100 нФ на BAT; R14/R15 = 4.7 кОм (I²C).",
+        "4. R7 1 кОм → 1 А заряда (предел); R8 → 3V3 = вход USB 500 мА; R10 10 кОм → 100 мА терминации; R9/R11 = 0 Ом (SEL=0, TE=0).",
+        "5. Делители: R3/R4 (VBUS→GPIO32) и R5/R6 (BAT→GPIO34), 100 кОм; R14/R15 = 4.7 кОм (I²C).",
         "6. Точка — узел соединения; пересечение без точки не соединяет.",
         "7. Модули показаны блоками; распайку клона проверять на плате.",
     ]):
