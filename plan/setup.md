@@ -1,13 +1,13 @@
 # S0 — Окружение станции и приведение железа
 
-Проверено на 2026-11-26: **JDK, Android SDK, Gradle, adb, kotlinc отсутствуют**; `/usr/lib/jvm`, `~/Android`, `$ANDROID_HOME` — пусто. Есть: Ubuntu 24.04, Python 3.12.3 (без pip), Node 22.23.5, npm 10.9.9, 6 CPU, 7.2 GB RAM, 60 GB free на `/home`, 137 GB на `/`.
+Историческая проверка 2026-11-26 (на тот момент **JDK, Android SDK, Gradle, adb, kotlinc отсутствуют**; `/usr/lib/jvm`, `~/Android`, `$ANDROID_HOME` — пусто). Сейчас JDK 17, Android SDK (platform android-37.2) и Gradle установлены — см. `app/README.md`. Есть: Ubuntu 24.04, Python 3.12.3 (без pip), Node 22.23.5, npm 10.9.9, 6 CPU, 7.2 GB RAM, 60 GB free на `/home`, 137 GB на `/`.
 
 ## 1. Python-инструменты (сервер + прошивка)
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh      # uv 0.13.x; apt-пакета нет
-uv venv --python 3.12 .venv                          # свой интерпретатор, без system python3-venv
-uv pip install esptool mpremote                      # в отдельный venv для железа
+uv venv --python 3.12 .venv-tools                    # отдельный venv для железа, без system python3-venv
+uv pip install --python .venv-tools/bin/python esptool mpremote
 ```
 
 Раздельно от сервера: `server/` — свой `pyproject.toml` + `uv sync`; `tools/` (esptool/mpremote) — отдельный venv `.venv-tools`, чтобы не смешивать.
@@ -57,9 +57,13 @@ sudo usermod -aG dialout mish      # после — перелогин
    | BTN1 (вызов) | GPIO4 | RTC_GPIO10, ext0-wake, pull-up, активный LOW |
    | SSD1306 SDA | GPIO21 | I²C, 0x3C |
    | SSD1306 SCL | GPIO22 | |
-   | Тумблер питания | — | аппаратно на батарейной ветке, не GPIO |
    | BTN2 («стоп», S8) | GPIO14 | RTC_GPIO16 |
-   | Резерв | GPIO25/26/27, GPIO32/33 | RTC-пины |
+   | VBUS sense (USB) | GPIO32 | ADC1, делитель 100k/100k от USB до модуля |
+   | BAT sense | GPIO34 | ADC1, делитель 100k/100k + 100 нФ |
+   | CHG / STAT1 | GPIO25 | опция MCP73871 (если есть пятак STAT) |
+   | STAT2 | GPIO26 | опция MCP73871 |
+   | DPDT-предохранитель | GPIO27 | полюс 1 рвёт BTN1 на GND, полюс 2 → GPIO27 (pull-up) |
+   | Резерв | GPIO13, GPIO33 | RTC-пины |
 
    Не использовать: `0/2/5/12/15` (strapping), `1/3` (UART), `6–11` (flash), `34–39` (только вход).
 

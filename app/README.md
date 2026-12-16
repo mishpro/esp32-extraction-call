@@ -1,6 +1,6 @@
-# Nightcall — Android app (S3, шаги 3.1–3.4)
+# Nightcall — Android app (S3–S6)
 
-Нативный Android-клиент: Kotlin + Compose, OkHttp WebSocket, протокол v1.
+Нативный Android-клиент: Kotlin + Compose, OkHttp WebSocket, протокол v1.1.
 
 ## Сборка
 
@@ -51,7 +51,7 @@ Wrapper сам скачивает Gradle 9.8.2 (checksum закреплён в `
 `EncryptedSharedPreferences`; его видно на экране — этот id нужно прописать на сервере
 (вместе с токеном, когда авторизация включена).
 
-## Что реализовано в этом этапе
+## Что реализовано в S3
 
 - `net/Protocol.kt` — типы всех 10 сообщений, константы состояний/кодов ошибок/close-кодов,
   строгий разбор по схеме (unknown fields/type/version/диапазоны).
@@ -61,8 +61,9 @@ Wrapper сам скачивает Gradle 9.8.2 (checksum закреплён в `
 - `data/SecureStore.kt` — `app_id` и `token` в `EncryptedSharedPreferences`.
 - `ui/MainActivity.kt` — поле адреса, кнопки Connect/Disconnect, строка статуса WS.
 
-Тесты: **52 JVM** (`ProtocolTest` 18, `BackoffTest` 9, `WsClientTest` 2,
-`SignalReducerTest` 16, `TimeFormatTest` 7). `WsClientTest` через MockWebServer
+Тесты: **85 JVM** (`ProtocolTest`, `BackoffTest`, `WsClientTest`,
+`SignalReducerTest`, `TimeFormatTest`, `PushPayloadTest`, `AckQueueTest`,
+`SetupClientTest`, `SetupProtocolTest`). `WsClientTest` через MockWebServer
 проверяет, что `hello` уходит первым кадром, `hello_ok` переводит в Connected,
 а `ping` получает `pong`.
 

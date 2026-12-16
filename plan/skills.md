@@ -1,6 +1,6 @@
 # Скиллы проекта
 
-Локально 15 скиллов (`/home/mish/.agents/skills/`) + 6 установленных из экосистемы skills.sh (2026-11-26). Итого 21.
+Локально 16 скиллов (`/home/mish/.agents/skills/`, включая `svg-electric-schematics`) + установленные из экосистемы (`~/.config/opencode/skills/` и др.), всего 21 на 2026-12-17.
 Правило: грузим нужный скилл в начале своего этапа, не весь набор сразу.
 
 ## Локальные — основные
@@ -13,6 +13,7 @@
 | `planning-with-files` | S0–S3 | `task_plan.md` / `findings.md` / `progress.md` — трекер многошаговой работы и память между сессиями |
 | `code-review` | после каждого этапа | ревью диффа перед коммитом: протокол, обработка ошибок, реконнект, утечки буферов |
 | `contextual-commits` | коммиты | коммиты с обоснованием (почему ws:// без TLS, почему ручной WS-клиент, почему MVP односторонний) — решения из `plan/README.md` не должны потеряться в истории |
+| `svg-electric-schematics` | S7, схемы | электрические схемы в SVG: генератор, проверки, стиль (опубликован; доработка 0.3.1 — после S7) |
 
 ## Из экосистемы skills.sh — по этапам
 
@@ -49,7 +50,7 @@ npx skills add rcosteira79/android-skills@gradle-build-performance -g -y
 
 | Скилл | Когда подключать |
 |---|---|
-| `deep-research` | S5 (BLE GATT на uV: свои UUID, размер ATT-пакета, write-without-response), S6 (FCM HTTP v1, data vs notification, поведение в doze/force-stop), S7 (power path, схема TP5100 + boost + диодная развязка), вопрос «давать ли wss» после появления VPS |
+| `deep-research` | S6 (FCM HTTP v1, data vs notification, поведение в doze/force-stop), S7 (power path, MCP73871 + MT3608, защищённый 18650, ADR-0026/0029), вопрос «давать ли wss» после появления VPS |
 | `linux-troubleshooting` | станция: порт не появился (`/dev/ttyUSB0`, драйвер CP2102, dialout), сеть/LAN-IP для телефона, uvicorn не поднимается/не видно с телефона, systemd-юнит на VPS |
 | `python-dependency-resolver` | конфликт версий при `uv sync` (fastapi/pydantic/websockets/pytest-asyncio) |
 | `find-skills` | поиск скилла под конкретную задачу (уже использован: Android/Kotlin, WS/FastAPI) |

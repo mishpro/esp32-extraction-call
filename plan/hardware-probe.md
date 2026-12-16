@@ -77,8 +77,8 @@
 | Что | Где | Версия |
 |---|---|---|
 | uv | `~/.local/bin/uv` | 0.13.10 |
-| esptool | `venv/bin/esptool` (репо) | 5.7.0 |
-| mpremote | `venv/bin/mpremote` | 1.29.0 |
+| esptool | `.venv-tools/bin/esptool` | 5.7.0 |
+| mpremote | `.venv-tools/bin/mpremote` | 1.29.0 |
 | JDK | `~/.local/opt/jdk-17.0.21.1+2` (Temurin, без sudo) | 17.0.21.1 |
 | Android cmdline-tools | `~/Android/sdk/cmdline-tools/latest` | 13114758 |
 | Прошивка | `~/firmware/ESP32_GENERIC-20260824-v1.29.0.bin` | v1.29.0 |

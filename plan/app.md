@@ -30,8 +30,9 @@ app/
     src/main/java/…/ui/TimeFormat.kt
     src/main/java/…/notify/Notifications.kt    # каналы signals / status
     src/main/java/…/data/SecureStore.kt        # EncryptedSharedPreferences: app_id, token
-    src/main/java/…/ble/ConfigProvisioning.kt  # S5: BLE-клиент (GATT)
-    src/main/java/…/fcm/NightcallMessaging.kt # S6: FCM
+    src/main/java/…/setup/SetupClient.kt       # S5: SoftAP-клиент (HTTP) + SetupProtocol
+    src/main/java/…/push/PushService.kt        # S6: FCM + PressHandler/PushPayload
+    src/main/java/…/service/AckQueue.kt        # отложенные ack(delivered)
 ```
 
 ## Требования из §9
@@ -77,7 +78,7 @@ app/
 - при заблокированном экране (`mWakefulness=Dozing`) 8 нажатий реальной кнопки: `press seq 2…9`, каждое подтверждено `ack(delivered)`, push-уведомления видны (Android сгруппировал в `signals`);
 - на кнопке — `WAIT ETA`.
 
-Тестов на JVM: **72** (Protocol 18, Backoff 9, WsClient 2, SignalReducer 28, TimeFormat 9, PushPayload 4, AckQueue 2). MVP S0–S3, S4 (таймер) и S6 (FCM) замкнуты. Дальше S5 (BLE), S7 (питание), S8 (стоп-кнопка).
+Тестов на JVM: **85** (Protocol, Backoff, WsClient, SignalReducer, TimeFormat, PushPayload, AckQueue, SetupProtocol, SetupClient). MVP S0–S3, S4 (таймер) и S6 (FCM) замкнуты; S5 — SoftAP + QR (закрыт, ADR-0024). Дальше S7 (питание), S8 (стоп-кнопка).
 
 ## Реализация S4 (2026-11-26)
 

@@ -12,5 +12,5 @@
 в корне (`:ssd1306.py`), потому что файловая система MicroPython плоская:
 
 ```bash
-venv/bin/mpremote connect /dev/ttyUSB0 fs cp device/lib/ssd1306.py :ssd1306.py
+.venv-tools/bin/mpremote connect /dev/ttyUSB0 fs cp device/lib/ssd1306.py :ssd1306.py
 ```

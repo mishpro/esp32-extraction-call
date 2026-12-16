@@ -1,7 +1,7 @@
-# Nightcall — сервер (S1)
+# Nightcall — сервер (S1, обновлено в S4/S6)
 
-Реализация этапа S1: WebSocket-сервер протокола Nightcall v1.0
-(`drafts/Протокол.md` §2, §4, §5, §8), HTTP-диагностика и симулятор кнопки.
+WebSocket-сервер протокола Nightcall v1.1 (`drafts/Протокол.md` §2, §4, §5, §8,
+§4.10), HTTP-диагностика и симулятор кнопки.
 
 Стек: Python 3.12, FastAPI, uvicorn, Pydantic v2, pytest + pytest-asyncio,
 httpx, ruff; зависимости — `uv`.
@@ -96,8 +96,11 @@ printf %s 'super-secret' | sha256sum | cut -d' ' -f1
 ## Логи
 
 Одна JSON-строка на событие в stdout. Канонические ключи: `event`,
-`device_id`, `app_id`, `session`, `seq`; события: `hello`, `hello_ok`, `press`,
-`ack`, `status`, `ping_miss`, `close`, `error`, `duplicate`, `internal`.
+`device_id`, `app_id`, `session`, `seq`; основные события: `hello`, `hello_ok`,
+`press`, `ack`, `status`, `ping_miss`, `close`, `error`, `duplicate`, `internal`;
+дополнительно `register_push`, `push_sent`, `push_failed`, `push_unregistered`,
+`push_disabled`, `ack_ignored`, `ack_unknown`, `seq_epoch_reset`,
+`session_replaced`, `timer_arrived`, `startup`, `shutdown`, `state_*`.
 Токен не логируется ни в каком виде.
 
 ## Проверка без железа

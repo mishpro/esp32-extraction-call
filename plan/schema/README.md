@@ -1,6 +1,6 @@
 # Схема протокола (машиночитаемая выжимка)
 
-`messages.schema.json` — JSON Schema (draft 2020-12) всех типов сообщений из `drafts/Протокол.md` v1.0.
+`messages.schema.json` — JSON Schema (draft 2020-12) всех типов сообщений из `drafts/Протокол.md` v1.1.
 
 **Источник правды — `drafts/Протокол.md`.** Схема — производная: при правке документа правим и её, затем гоняем валидатор.
 
@@ -17,6 +17,7 @@
 | `status` | сервер → обоим | `v`, `t`, `t_epoch`, `device{online,state}`, `app{online}` |
 | `ping` / `pong` | обе | `v`, `t`, `t_epoch` |
 | `error` | сервер → клиент | `v`, `t`, `code`, `msg` (+`seq`) |
+| `register_push` | приложение → сервер | `v`, `t`, `token`, `t_epoch` |
 
 Состояния кнопки (`state`): `BOOT`, `OFFLINE`, `ARMED`, `SENT`, `WAIT_ETA`, `COUNTDOWN`, `ARRIVED`, `NO_ACK`.
 Коды ошибок: `auth_failed`, `bad_request`, `bad_duration`, `no_peer`, `duplicate`, `internal`.
@@ -32,7 +33,7 @@ uv run --with jsonschema python plan/schema/validate_examples.py
 
 Скрипт вытаскивает все JSON-блоки из `drafts/Протокол.md` (в блоке §4.8 два объекта — `ping` и `pong`, поэтому разбор через `raw_decode`) и проверяет каждый по схеме.
 
-Текущий результат: **13 примеров, 0 расхождений.**
+Текущий результат: **14 примеров, 0 расхождений.**
 
 ## Как использовать в коде
 
@@ -42,5 +43,4 @@ uv run --with jsonschema python plan/schema/validate_examples.py
 
 ## Что не покрыто (осознанно)
 
-- `register_push` (регистрация push-токена) — появится вместе с FCM на S6, тогда и дополним схему и `Протокол.md`.
 - Транспортные параметры (лимит 4096 байт, ping 15 с, таймаут hello 10 с, close-коды) живут в `plan/protocol-mvp.md` и в самом `Протокол.md` — в JSON Schema они не выражаются.
